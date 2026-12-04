@@ -1,0 +1,3432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department of Psychiatry, HCTM / UKM — Outpatient Questionnaires &amp; Rating Scales</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .card-shadow {
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+    }
+    input[type="checkbox"], input[type="radio"] {
+      accent-color: #0f766e;
+    }
+    button, label {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #ffffff; }
+      .print-break-inside { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Top Clinical Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-500/20 text-teal-300 border border-teal-500/30">
+              Jabatan Psikiatri, HCTM &bull; UKM
+            </span>
+            <span class="text-xs text-slate-400 font-medium" id="headerRef">
+              Outpatient Questionnaires, Forms &amp; Rating Scales (Schedule v5.2)
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white" id="headerTitle">
+            Psychiatric Outpatient Questionnaires &amp; Clinical Scoring
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1" id="headerSubtitle">
+            New case &amp; condition-based follow-up assessments &bull; English &amp; Bahasa Melayu &bull; Automated EMR clinical summary
+          </p>
+        </div>
+
+        <!-- Portal Mode Switcher & Reset Control -->
+        <div class="flex flex-wrap items-center gap-2.5 no-print" id="headerControls">
+          <div class="inline-flex rounded-lg bg-slate-800 p-1 border border-slate-700" id="roleSwitcherBox">
+            <button type="button" id="roleClinicianBtn" class="px-3 py-1.5 rounded-md text-xs font-bold bg-teal-600 text-white shadow-sm transition">
+              Clinician Mode
+            </button>
+            <button type="button" id="rolePatientBtn" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition">
+              Patient Mode
+            </button>
+          </div>
+          <button type="button" id="resetBtn" class="min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-800/70 transition">
+            Reset All
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clinician & Privacy Notice Banner -->
+  <div class="bg-amber-50 border-b border-amber-200 px-4 sm:px-6 lg:px-8 py-2.5 no-print" id="topNoticeBanner">
+    <div class="max-w-7xl mx-auto flex items-start gap-2.5">
+      <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <p class="text-xs text-amber-900 leading-relaxed" id="disclaimerText">
+        <strong>Clinician &amp; Patient Notice:</strong> Standardized screening and outcome monitoring tools for Department of Psychiatry, HCTM / UKM. These instruments support clinical care and are not standalone diagnostic tools. <strong>Zero-Server Privacy:</strong> Patient assignments and completed responses are encoded directly into URL payloads—zero patient identifiers are stored on external servers.
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ======================================================================= -->
+    <!-- PATIENT PORTAL VIEW (SHOWN WHEN IN PATIENT MODE OR VIA ?assign= LINK)   -->
+    <!-- ======================================================================= -->
+    <div id="patientPortalView" class="hidden max-w-3xl mx-auto space-y-6">
+
+      <!-- Patient Welcome & Assignment Header Card -->
+      <section class="bg-white rounded-xl border-2 border-teal-600/30 card-shadow overflow-hidden">
+        <div class="bg-teal-700 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-white/20 text-white" id="ptPortalBadge">
+              PATIENT QUESTIONNAIRE PORTAL
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-1.5" id="ptPortalTitle">
+              Assigned Outpatient Questionnaires
+            </h2>
+            <p class="text-xs text-teal-100 mt-0.5" id="ptPortalSubtitle">
+              Please answer all questions honestly. When finished, tap Submit to send your results back to your doctor.
+            </p>
+          </div>
+          <!-- Patient Language Toggle -->
+          <div class="inline-flex rounded-lg bg-teal-900/60 p-1 border border-teal-500/40 shrink-0">
+            <button type="button" id="ptLangEnBtn" class="px-3 py-1.5 rounded-md text-xs font-bold bg-white text-teal-900 shadow-sm transition">
+              English
+            </button>
+            <button type="button" id="ptLangBmBtn" class="px-3 py-1.5 rounded-md text-xs font-semibold text-teal-100 hover:text-white transition">
+              Bahasa Melayu
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 bg-teal-50/50 flex flex-wrap items-center justify-between gap-3 border-b border-teal-100">
+          <div class="text-xs text-slate-700">
+            <span class="font-bold text-slate-900" id="ptAssignedLabel">Assigned Pack:</span>
+            <span id="ptAssignedSummary" class="font-medium text-teal-900">New Case Assessment</span>
+          </div>
+          <span id="ptCompletionPill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white text-teal-800 border border-teal-200 shadow-sm">
+            0 / 5 Completed
+          </span>
+        </div>
+
+        <!-- Patient Scale Stepper Bar -->
+        <div class="p-4 flex flex-wrap gap-2" id="ptScaleTabsBar">
+          <!-- Rendered via DOM -->
+        </div>
+      </section>
+
+      <!-- Patient Questionnaires Container -->
+      <div id="ptQuestionnairesContainer" class="space-y-6">
+        <!-- Rendered via DOM -->
+      </div>
+
+      <!-- Patient Submit to Clinician Card -->
+      <section class="bg-white rounded-xl border-2 border-teal-600 card-shadow p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900" id="ptSubmitHeading">Ready to send your responses to your clinician?</h3>
+            <p class="text-xs text-slate-600 mt-0.5" id="ptSubmitDesc">
+              Tapping submit generates your secure return link &amp; handoff code with calculated scores for your doctor.
+            </p>
+          </div>
+          <button type="button" id="ptSubmitBtn" class="min-h-[48px] px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-extrabold shadow-md transition shrink-0">
+            Complete &amp; Send to Clinician
+          </button>
+        </div>
+
+        <!-- Post-Submission Handoff Panel (Shown after Patient clicks Submit) -->
+        <div id="ptSubmissionResultBox" class="hidden pt-4 border-t border-slate-200 space-y-4">
+          <div class="rounded-xl bg-teal-50 border border-teal-300 p-4 space-y-2">
+            <div class="flex items-center gap-2 text-teal-900 font-extrabold text-sm">
+              <svg class="w-5 h-5 text-teal-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span id="ptDoneBannerTitle">Responses Ready for Clinician Review</span>
+            </div>
+            <p class="text-xs text-teal-950 leading-relaxed" id="ptDoneBannerDesc">
+              Show this QR code to your doctor, or copy and send the Return Link / Response Code back to the clinic via WhatsApp, email, or clinic tablet.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <!-- QR Code for Clinician Scan -->
+            <div class="sm:col-span-4 flex flex-col items-center justify-center p-3 rounded-xl border border-slate-200 bg-slate-50">
+              <img id="ptReturnQrImg" alt="Clinician Return QR Code" class="w-36 h-36 rounded-lg bg-white p-1 border border-slate-200" />
+              <span class="text-[11px] font-semibold text-slate-600 mt-2 text-center" id="ptQrCaption">Clinician Scan QR</span>
+            </div>
+
+            <!-- Return Link & Copy Controls -->
+            <div class="sm:col-span-8 space-y-3">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1" id="ptReturnLinkLabel">
+                  Clinician Return Link (Contains Scores &amp; Answers)
+                </label>
+                <div class="flex gap-2">
+                  <input type="text" id="ptReturnUrlInput" readonly class="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-800 focus:outline-none" />
+                  <button type="button" id="ptCopyReturnLinkBtn" class="min-h-[38px] px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shrink-0">
+                    Copy Link
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <a id="ptWhatsAppShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                  <span>Send via WhatsApp</span>
+                </a>
+                <button type="button" id="ptOpenClinicianReviewBtn" class="min-h-[40px] px-4 py-2 rounded-lg border border-teal-600 text-teal-800 hover:bg-teal-50 text-xs font-bold transition">
+                  Hand Device to Doctor (Open Clinician View)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- CLINICIAN WORKSPACE VIEW (2-COLUMN: SETUP/SCALES + LIVE SCORING/EMR)    -->
+    <!-- ======================================================================= -->
+    <div id="clinicianWorkspaceView" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- ===================================================================== -->
+      <!-- LEFT COLUMN: STREAMLINED WORKFLOW & QUESTIONNAIRES (7 cols on lg)     -->
+      <!-- ===================================================================== -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- Clinician Received Patient Response Banner (Visible when ?result= payload is opened) -->
+        <div id="clinicianReceivedBanner" class="hidden rounded-xl border-2 border-indigo-600 bg-indigo-50 p-4 card-shadow space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-900">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse"></span>
+              Patient Submission Loaded
+            </span>
+            <span id="clinicianReceivedTime" class="text-[11px] font-semibold text-indigo-700"></span>
+          </div>
+          <p class="text-xs text-indigo-950 leading-relaxed">
+            The patient's preselected questionnaire responses have been automatically imported and scored below. Review any safety alerts and copy the clinical summary into your EMR.
+          </p>
+        </div>
+
+        <!-- STEP 1: LANGUAGE -> VISIT TYPE -> FOLLOW-UP CONDITIONS -->
+        <section class="bg-white rounded-xl border-2 border-teal-600/30 card-shadow overflow-hidden">
+          <div class="bg-teal-50/80 px-5 py-3.5 border-b border-teal-200/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-teal-700 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900" id="step1Title">Language, Visit Type &amp; Conditions</h2>
+                <p class="text-[11px] text-teal-800 font-medium" id="step1Subtitle">Choose Language &rarr; New Case or Follow-Up &rarr; Select Follow-Up Condition(s)</p>
+              </div>
+            </div>
+            <span id="completionPill" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-white text-teal-800 border border-teal-200 shadow-sm">
+              0 / 5 Completed
+            </span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- 1A & 1B Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- 1A. Language -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" id="step1LangLabel">
+                  1A. Language / Bahasa
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="cardLangEn" class="min-h-[44px] px-3 py-2 rounded-xl border-2 border-teal-600 bg-teal-50/70 ring-1 ring-teal-600 text-xs sm:text-sm font-extrabold text-teal-950 transition text-center">
+                    English
+                  </button>
+                  <button type="button" id="cardLangBm" class="min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-bold text-slate-700 transition text-center">
+                    Bahasa Melayu
+                  </button>
+                </div>
+              </div>
+
+              <!-- 1B. Visit Type -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" id="step1VisitLabel">
+                  1B. Visit Type
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="visitBtnNew" class="min-h-[44px] px-3 py-2 rounded-xl border-2 border-teal-600 bg-teal-50/70 ring-1 ring-teal-600 text-xs sm:text-sm font-extrabold text-teal-950 transition text-center">
+                    New Case
+                  </button>
+                  <button type="button" id="visitBtnFu" class="min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-bold text-slate-700 transition text-center">
+                    Follow-Up
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1C. Multi-Select Follow-Up Conditions -->
+            <div id="followUpConditionsBox" class="hidden pt-1">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500" id="selectConditionLabel">
+                  1C. Follow-Up Condition(s) — Multi-Select
+                </label>
+                <span class="text-[11px] font-semibold text-teal-700" id="multiSelectHint">
+                  Select 1 or more; shared scales merge automatically
+                </span>
+              </div>
+              <div id="conditionGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <!-- Rendered via DOM -->
+              </div>
+            </div>
+
+            <!-- Pathway Guidance & Optional Add-on Toggles -->
+            <div id="pathwayBanner" class="rounded-lg bg-teal-50 border border-teal-200 p-3.5 text-xs text-teal-950 leading-relaxed space-y-2.5">
+              <!-- Rendered via DOM -->
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- SEND TO PATIENT / CLINICIAN HANDOFF PANEL                       -->
+            <!-- =============================================================== -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/90 p-4 space-y-3 no-print">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800" id="assignPanelTitle">
+                    Send Preselected Questionnaires to Patient
+                  </h3>
+                  <p class="text-[11px] text-slate-600 mt-0.5" id="assignPanelSubtitle">
+                    Generate a patient-only link or QR code locked to the scales selected above
+                  </p>
+                </div>
+                <button type="button" id="launchPatientSessionBtn" class="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition">
+                  Open Patient View Now
+                </button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="patientAssignUrlInput" readonly class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-700 focus:outline-none" />
+                <button type="button" id="copyPatientLinkBtn" class="min-h-[38px] px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shrink-0">
+                  Copy Patient Link
+                </button>
+                <button type="button" id="toggleAssignQrBtn" class="min-h-[38px] px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition shrink-0">
+                  Show QR
+                </button>
+              </div>
+
+              <!-- Collapsible QR & Import Patient Code Drawer -->
+              <div id="assignQrDrawer" class="hidden pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <div class="sm:col-span-4 flex flex-col items-center justify-center p-2.5 rounded-lg bg-white border border-slate-200">
+                  <img id="assignQrImg" alt="Patient Assignment QR Code" class="w-32 h-32" />
+                  <span class="text-[10px] font-semibold text-slate-500 mt-1.5 text-center">Patient Scans to Start</span>
+                </div>
+                <div class="sm:col-span-8 space-y-2">
+                  <label class="block text-xs font-bold text-slate-700">
+                    Paste Returned Patient Link / Response Code
+                  </label>
+                  <p class="text-[11px] text-slate-500">
+                    If a patient sends back their return link via message/email, paste it below to load their answers and scores:
+                  </p>
+                  <div class="flex gap-2">
+                    <input type="text" id="importReturnInput" placeholder="Paste ?result=... link here" class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-teal-600 focus:outline-none" />
+                    <button type="button" id="importReturnBtn" class="min-h-[34px] px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition shrink-0">
+                      Load Scores
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: ASSIGNED QUESTIONNAIRES TABS & VIEW MODE -->
+        <section class="bg-white rounded-xl border border-slate-200 card-shadow p-4 space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-teal-700 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h2 class="text-sm font-bold text-slate-800" id="step2Title">Assigned Questionnaires</h2>
+            </div>
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+              <button type="button" id="viewModeSingleBtn" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-teal-800 shadow-sm transition">
+                One-by-One Tab
+              </button>
+              <button type="button" id="viewModeAllBtn" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                Show All Stacked
+              </button>
+            </div>
+          </div>
+
+          <div id="scaleTabsBar" class="flex flex-wrap gap-2 pt-1">
+            <!-- Rendered via DOM -->
+          </div>
+        </section>
+
+        <!-- STEP 3: INTERACTIVE QUESTIONNAIRE CARDS CONTAINER -->
+        <div id="questionnairesContainer" class="space-y-6">
+          <!-- Rendered via DOM -->
+        </div>
+
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- RIGHT COLUMN: STICKY REAL-TIME CLINICAL OUTPUT PANEL (5 cols on lg)   -->
+      <!-- ===================================================================== -->
+      <div class="lg:col-span-5 lg:sticky lg:top-6 space-y-5">
+
+        <!-- 1. Live Clinical Scoring & EMR Note Card -->
+        <div id="summaryCard" class="rounded-xl border-2 border-teal-600 bg-white card-shadow overflow-hidden transition-all">
+          <div class="bg-teal-700 text-white px-5 py-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase tracking-wider bg-white/20 text-white" id="summaryBadge">
+                LIVE CLINICAL SCORING
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white text-teal-900 shadow-sm">
+                HCTM / UKM
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-2.5 leading-snug" id="summaryConditionTitle">
+              New Case Assessment
+            </h2>
+            <p class="text-xs font-medium text-teal-100 mt-0.5" id="summarySubtitle">
+              Real-time subscale totals, threshold alerts &amp; EMR documentation
+            </p>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- High-Priority Safety Alerts (PHQ-9 Item 9 > 0 or SBQ-R >= 7) -->
+            <div id="clinicalSafetyAlerts" class="hidden space-y-2"></div>
+
+            <!-- Live Score Breakdown List -->
+            <div id="liveScoresList" class="space-y-2.5"></div>
+
+            <!-- Action Buttons: Copy EMR Note, Preview, Print -->
+            <div class="pt-2 flex flex-wrap items-center gap-2 no-print">
+              <button type="button" id="copyBtn" class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                <span id="copyBtnText">Copy Clinical Note for EMR</span>
+              </button>
+              <button type="button" id="previewNoteBtn" class="min-h-[44px] px-3 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                Preview Note
+              </button>
+              <button type="button" id="printBtn" class="min-h-[44px] px-3 py-2.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition" title="Print / Save PDF">
+                Print
+              </button>
+            </div>
+
+            <!-- Collapsible EMR Note Preview -->
+            <div id="notePreviewContainer" class="hidden">
+              <textarea id="clinicalNoteTextarea" readonly rows="11" class="w-full rounded-lg border border-slate-300 bg-slate-50 p-3 font-mono text-xs text-slate-800 focus:outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Clinician Forms & Schedule Reminders Card -->
+        <div class="bg-indigo-50/70 rounded-xl border border-indigo-200 card-shadow overflow-hidden">
+          <button type="button" id="clinicianFormsToggleBtn" aria-expanded="true" class="w-full min-h-[46px] px-5 py-3.5 flex items-center justify-between text-left hover:bg-indigo-100/50 transition">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+              <span class="text-sm font-bold text-indigo-950" id="clinicianFormsTitle">Clinician Forms &amp; Schedule Notes</span>
+            </div>
+            <span id="clinicianFormsChevron" class="text-xs font-semibold text-indigo-800 shrink-0 ml-2">Hide &minus;</span>
+          </button>
+          <div id="clinicianFormsBody" class="px-5 pb-4 pt-2 border-t border-indigo-200/60 text-xs text-indigo-950 space-y-2 leading-relaxed"></div>
+        </div>
+
+        <!-- 3. Validated Scale Cutoffs Reference Card -->
+        <div class="bg-white rounded-xl border border-slate-200 card-shadow overflow-hidden">
+          <button type="button" id="cutoffsToggleBtn" aria-expanded="false" class="w-full min-h-[46px] px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-50 transition">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-teal-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="text-sm font-bold text-slate-800" id="cutoffsTitle">Validated Scale Cutoffs Reference</span>
+            </div>
+            <span id="cutoffsChevron" class="text-xs font-semibold text-teal-800 shrink-0 ml-2">Show +</span>
+          </button>
+          <div id="cutoffsBody" class="hidden px-5 pb-4 pt-2 border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+            <p><strong>PHQ-9 (0–27):</strong> 0–4 Minimal &bull; 5–9 Mild &bull; 10–14 Moderate &bull; 15–19 Moderately Severe &bull; 20–27 Severe. Flag Item 9 &gt; 0.</p>
+            <p><strong>GAD-7 (0–21):</strong> 0–4 Minimal &bull; 5–9 Mild &bull; 10–14 Moderate &bull; 15–21 Severe.</p>
+            <p><strong>PGIC (1–7):</strong> 1–4 = No significant change &bull; 5–7 = Significant favorable change (&ge;2-pt change from last visit is clinically significant).</p>
+            <p><strong>ASRS-v1.1 (18-item):</strong> Part A (Q1–Q6) &ge;4 shaded boxes = highly consistent with adult ADHD. Part B provides additional symptom cues.</p>
+            <p><strong>ASRS-5 (0–24):</strong> &ge;14 indicates positive DSM-5 adult ADHD screen.</p>
+            <p><strong>MDQ:</strong> Positive screen requires &ge;7 "Yes" on Q1 + "Yes" on Q2 + "Moderate" or "Serious" problem on Q3.</p>
+            <p><strong>SBQ-R (3–18):</strong> &ge;7 (general adult) or &ge;8 (psychiatric inpatient) indicates elevated suicide risk.</p>
+            <p><strong>PMQ-9 (0–27):</strong> Monitors past-week manic/hypomanic symptom severity.</p>
+            <p><strong>HCL-32 (0–32):</strong> &ge;14 "Yes" responses commonly indicates hypomanic features.</p>
+            <p><strong>GDS-15 (0–15):</strong> &ge;5 suggests geriatric depression (reverse-scored items: Q1, Q5, Q7, Q11, Q13).</p>
+            <p><strong>WHODAS 2.0 (12-item, 0–48):</strong> Simple sum disability score + H1–H3 impairment days.</p>
+            <p><strong>WFIRS-S:</strong> Calculates count of items scored 2 or 3, Total Score, and Mean Score (excluding N/A) across 7 domains.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 px-4 sm:px-6 lg:px-8 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <strong>Department of Psychiatry, Hospital Canselor Tuanku Muhriz (HCTM) &bull; Universiti Kebangsaan Malaysia (UKM)</strong> — Outpatient Rating Scales Schedule v5.2
+      </div>
+      <div class="text-slate-400">
+        Client-side execution only &bull; Zero patient data stored or transmitted
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-2.5 text-sm font-medium border border-slate-700">
+      <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastText">Clinical note copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Application Logic & Verbatim Questionnaires Dataset -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. GLOBAL STATE
+      // =========================================================================
+      let portalRole = 'clinician'; // 'clinician' | 'patient'
+      let isPatientLockedSession = false; // true when opened via ?assign= link
+      let globalLang = 'en'; // 'en' | 'bm'
+      let visitType = 'new_case'; // 'new_case' | 'follow_up'
+      let selectedFollowUpConditions = ['depression', 'anxiety'];
+      let viewMode = 'single'; // 'single' | 'all'
+      let activeTabScale = 'phq9';
+
+      const scaleLangOverride = {};
+
+      const pathwayOptions = {
+        new_case_mdq_mode: 'self',       // 'self' | 'informant'
+        fu_bipolar_hcl: false,           // optional HCL-32 (if never done before)
+        fu_bipolar_adhd: false,          // optional ASRS-v1.1 (when bipolar is stable)
+        fu_adhd_screener: 'asrs5',       // 'asrs5' | 'asrs11'
+        fu_adhd_wfirs: false,            // optional WFIRS-S (every 6-12 months)
+        fu_dep_anx_gds: false,           // optional GDS-15 (if elderly / older adult)
+        fu_schiz_phq_gad: false,         // optional PHQ-9 & GAD-7 for schizophrenia
+        fu_schiz_whodas: false           // optional WHODAS 2.0 (every 6-12 months)
+      };
+
+      const responses = {
+        phq9: { items: Array(9).fill(null), difficulty: null },
+        gad7: { items: Array(7).fill(null), difficulty: null },
+        pgic: { score: null },
+        asrs11: { items: Array(18).fill(null) },
+        asrs5: { items: Array(6).fill(null) },
+        pmq9: { items: Array(9).fill(null) },
+        hcl32: { items: Array(32).fill(null) },
+        mdq: { mode: 'self', q1: Array(13).fill(null), q2: null, q3: null, q4: null, q5: null },
+        sbqr: { q1: null, q2: null, q3: null, q4: null },
+        whodas12: { items: Array(12).fill(null), h1: '', h2: '', h3: '' },
+        wfirs: {
+          A: Array(8).fill(null),
+          B: Array(11).fill(null),
+          C: Array(10).fill(null),
+          D: Array(12).fill(null),
+          E: Array(5).fill(null),
+          F: Array(9).fill(null),
+          G: Array(14).fill(null)
+        },
+        gds15: { items: Array(15).fill(null) }
+      };
+
+      // =========================================================================
+      // 2. FOLLOW-UP CONDITIONS METADATA (5 Core Follow-Up Conditions)
+      // =========================================================================
+      const FOLLOWUP_CONDITIONS = [
+        {
+          id: 'bipolar',
+          titleEn: 'Bipolar',
+          titleBm: 'Bipolar',
+          subEn: 'PHQ-9, GAD-7, PGIC, PMQ-9',
+          subBm: 'PHQ-9, GAD-7, PGIC, PMQ-9',
+          clinicianFormsEn: [
+            'Symptoms Monitoring Form (Bipolar) — clinician sheet in file',
+            'Mood Chart (optional)',
+            'HCL-modified (optional if never done before)',
+            'ASRS-v1.1 (when bipolar is stable, if comorbid ADHD suspected)'
+          ],
+          clinicianFormsBm: [
+            'Borang Pemantauan Gejala (Bipolar) — untuk fail pesakit',
+            'Carta Mood / Mood Chart (pilihan)',
+            'HCL-modified (pilihan jika belum pernah dilakukan)',
+            'ASRS-v1.1 (apabila bipolar stabil, jika disyaki komorbid ADHD)'
+          ]
+        },
+        {
+          id: 'adhd',
+          titleEn: 'ADHD',
+          titleBm: 'ADHD',
+          subEn: 'PHQ-9, GAD-7, PGIC, ASRS',
+          subBm: 'PHQ-9, GAD-7, PGIC, ASRS',
+          clinicianFormsEn: [
+            'Symptoms Monitoring Form (ADHD) — clinician sheet in file',
+            'WFIRS-S (every 6–12 months for functional impairment)'
+          ],
+          clinicianFormsBm: [
+            'Borang Pemantauan Gejala (ADHD) — untuk fail pesakit',
+            'WFIRS-S (setiap 6–12 bulan untuk gangguan fungsi)'
+          ]
+        },
+        {
+          id: 'depression',
+          titleEn: 'Depression',
+          titleBm: 'Kemurungan',
+          subEn: 'PHQ-9, GAD-7, PGIC (+GDS)',
+          subBm: 'PHQ-9, GAD-7, PGIC (+GDS)',
+          clinicianFormsEn: [
+            'Symptoms Monitoring Form (Depression / Anxiety) — clinician sheet in file',
+            'GDS-15 (if elderly / older adult)'
+          ],
+          clinicianFormsBm: [
+            'Borang Pemantauan Gejala (Kemurungan / Keresahan) — untuk fail pesakit',
+            'GDS-15 (jika warga emas)'
+          ]
+        },
+        {
+          id: 'anxiety',
+          titleEn: 'Anxiety',
+          titleBm: 'Keresahan',
+          subEn: 'GAD-7, PHQ-9, PGIC (+GDS)',
+          subBm: 'GAD-7, PHQ-9, PGIC (+GDS)',
+          clinicianFormsEn: [
+            'Symptoms Monitoring Form (Depression / Anxiety) — clinician sheet in file',
+            'GDS-15 (if elderly / older adult)'
+          ],
+          clinicianFormsBm: [
+            'Borang Pemantauan Gejala (Kemurungan / Keresahan) — untuk fail pesakit',
+            'GDS-15 (jika warga emas)'
+          ]
+        },
+        {
+          id: 'schizophrenia',
+          titleEn: 'Schizophrenia',
+          titleBm: 'Skizofrenia',
+          subEn: 'PGIC (+Optional PHQ-9/GAD-7/WHODAS)',
+          subBm: 'PGIC (+Pilihan PHQ-9/GAD-7/WHODAS)',
+          clinicianFormsEn: [
+            'PGIC (routine follow-up)',
+            'WHODAS 2.0 (optional, once every 6 months or 1 year)',
+            'PHQ-9 & GAD-7 (optional)',
+            'Clozapine Monitoring Form (if prescribed Clozapine — ANC, BP, PR)'
+          ],
+          clinicianFormsBm: [
+            'PGIC (susulan rutin)',
+            'WHODAS 2.0 (pilihan, sekali setiap 6 bulan atau 1 tahun)',
+            'PHQ-9 & GAD-7 (pilihan)',
+            'Borang Pemantauan Clozapine (jika mengambil Clozapine — ANC, BP, PR)'
+          ]
+        }
+      ];
+
+      // =========================================================================
+      // 3. QUESTIONNAIRE DEFINITIONS (VERBATIM ENGLISH & BAHASA MELAYU)
+      // =========================================================================
+      const SCALES = {
+        phq9: {
+          code: 'PHQ-9',
+          titleEn: 'Patient Health Questionnaire-9 (PHQ-9)',
+          titleBm: 'Soal Selidik Kesihatan Pesakit-9 (PHQ-9)',
+          hasMalay: true,
+          instructionEn: 'Over the last 2 weeks, on how many days have you been bothered by any of the following problems?',
+          instructionBm: 'Dalam tempoh 2 minggu yang lalu, berapa kerapkah anda telah terganggu oleh sebarang masalah yang berikut?',
+          optionsEn: ['Not at all (0)', 'Several days (1)', 'More than half the days (2)', 'Nearly every day (3)'],
+          optionsBm: ['Tiada langsung (0)', 'Beberapa hari (1)', 'Lebih daripada 7 hari (2)', 'Hampir setiap hari (3)'],
+          itemsEn: [
+            'Little interest or pleasure in doing things',
+            'Feeling down, depressed, or hopeless',
+            'Trouble falling or staying asleep, or sleeping too much',
+            'Feeling tired or having little energy',
+            'Poor appetite or overeating',
+            'Feeling bad about yourself — or that you are a failure or have let yourself or your family down',
+            'Trouble concentrating on things, such as reading the newspaper or watching television',
+            'Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual',
+            'Thoughts that you would be better off dead or of hurting yourself in some way'
+          ],
+          itemsBm: [
+            'Kurang berminat atau keseronokan dalam melakukan sesuatu perkara',
+            'Rasa sedih, tidak gembira atau putus asa',
+            'Masalah untuk tidur atau tidur nyenyak atau tidur berlebihan',
+            'Rasa letih atau mempunyai sedikit tenaga',
+            'Kurang selera atau makan berlebihan',
+            'Rasa buruk mengenai diri anda — atau anda seorang yang gagal atau anda telah menyebabkan diri anda atau keluarga anda kecewa',
+            'Masalah untuk menumpukan perhatian ke atas sesuatu perkara seperti membaca surat khabar atau menonton televisyen',
+            'Bergerak atau bercakap terlalu perlahan sehinggakan orang lain perasan? Atau sebaliknya menjadi sangat resah atau gelisah sehinggakan anda telah bergerak dengan banyak daripada biasa',
+            'Memikirkan adalah lebih baik saja jika anda mati atau mencederakan diri sendiri dalam beberapa cara'
+          ],
+          diffQuestionEn: 'If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?',
+          diffQuestionBm: 'Jika anda menandakan sebarang masalah, sejauh manakah masalah-masalah tersebut membuatkan anda sukar untuk membuat kerja anda, menguruskan kerja-kerja di rumah atau bergaul dengan orang lain?',
+          diffOptionsEn: ['Not difficult at all', 'Somewhat difficult', 'Very difficult', 'Extremely difficult'],
+          diffOptionsBm: ['Tidak mempunyai kesukaran langsung', 'Agak sukar', 'Sangat sukar', 'Terlampau sukar']
+        },
+
+        gad7: {
+          code: 'GAD-7',
+          titleEn: 'Generalized Anxiety Disorder-7 (GAD-7)',
+          titleBm: 'Soal Selidik Gangguan Kebimbangan Umum-7 (GAD-7)',
+          hasMalay: true,
+          instructionEn: 'Over the last 2 weeks, on how many days have you been bothered by any of the following problems?',
+          instructionBm: 'Dalam tempoh 14 hari yang lalu, berapa kerapkah anda telah terganggu oleh sebarang masalah yang berikut?',
+          optionsEn: ['Not at all (0)', 'Several days (1)', 'More than half the days (2)', 'Nearly every day (3)'],
+          optionsBm: ['Tiada langsung (0)', 'Beberapa hari (1)', 'Lebih separuh daripada hari-hari tersebut (2)', 'Hampir setiap hari (3)'],
+          itemsEn: [
+            'Feeling nervous, anxious or on edge',
+            'Not being able to stop or control worrying',
+            'Worrying too much about different things',
+            'Trouble relaxing',
+            'Being so restless it is hard to sit still',
+            'Becoming easily annoyed or irritable',
+            'Feeling afraid as if something awful might happen'
+          ],
+          itemsBm: [
+            'Berasa tidak senang, bimbang atau resah',
+            'Tidak mampu untuk berhenti daripada atau mengawal rasa bimbang',
+            'Terlalu banyak berasa bimbang mengenai berbagai perkara',
+            'Sukar untuk relaks',
+            'Menjadi terlalu gelisah sehinggakan payah untuk duduk diam',
+            'Menjadi mudah naik berang atau lekas marah',
+            'Berasa takut seolah-olah sesuatu yang sangat buruk mungkin berlaku'
+          ],
+          diffQuestionEn: 'If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?',
+          diffQuestionBm: 'Jika anda menandakan sebarang masalah, sejauh manakah masalah-masalah tersebut membuatkan anda sukar untuk membuat kerja anda, menguruskan kerja-kerja di rumah atau bergaul dengan orang lain?',
+          diffOptionsEn: ['Not difficult at all', 'Somewhat difficult', 'Very difficult', 'Extremely difficult'],
+          diffOptionsBm: ['Tidak mempunyai kesukaran langsung', 'Agak sukar', 'Sangat sukar', 'Terlampau sukar']
+        },
+
+        pgic: {
+          code: 'PGIC',
+          titleEn: "Patient's Global Impression of Change (PGIC)",
+          titleBm: 'Tanggapan Keseluruhan Pesakit Terhadap Perubahan (PGIC)',
+          hasMalay: true,
+          instructionEn: 'Since beginning treatment at this clinic, how would you describe the change (if any) in ACTIVITY LIMITATIONS, SYMPTOMS, EMOTIONS, and OVERALL QUALITY OF LIFE related to your condition?',
+          instructionBm: 'Sejak mula menjalani rawatan di klinik ini, bagaimana anda menggambarkan perubahan yang anda alami (jika ada) berkaitan dengan keadaan anda? (dari aspek aktiviti harian, gejala, emosi dan kualiti hidup secara umum)',
+          levels: [
+            { val: 1, labelEn: 'No change', labelBm: 'Tiada perubahan', descEn: 'No change (or condition has got worse)', descBm: 'Tiada perubahan (atau keadaan bertambah teruk)' },
+            { val: 2, labelEn: 'Almost the same', labelBm: 'Hampir tiada perubahan', descEn: 'Almost the same, hardly any change at all', descBm: 'Keadaan hampir sama, hampir tidak ada perubahan sama sekali' },
+            { val: 3, labelEn: 'A little better', labelBm: 'Sedikit bertambah baik', descEn: 'A little better, but no noticeable change', descBm: 'Sedikit bertambah baik, tetapi tiada perubahan yang ketara' },
+            { val: 4, labelEn: 'Somewhat better', labelBm: 'Agak lebih baik', descEn: 'Somewhat better, but the change has not made any real difference', descBm: 'Agak lebih baik, tetapi perubahan itu tidak memberi perbezaan yang nyata' },
+            { val: 5, labelEn: 'Moderately better', labelBm: 'Baik', descEn: 'Moderately better, and a slight but noticeable change', descBm: 'Baik, perubahan yang kecil tetapi perubahan itu memberi perbezaan yang nyata' },
+            { val: 6, labelEn: 'Better', labelBm: 'Lebih Baik', descEn: 'Better, and a definite improvement that has made a real and worthwhile difference', descBm: 'Lebih baik, perubahan yang lebih nyata dan perubahan itu memberi manfaat' },
+            { val: 7, labelEn: 'A great deal better', labelBm: 'Sangat Baik', descEn: 'A great deal better, and a considerable improvement that has made all the difference', descBm: 'Sangat baik, perubahan yang sangat nyata dan perubahan itu memberi lebih manfaat' }
+          ]
+        },
+
+        asrs11: {
+          code: 'ASRS-v1.1',
+          titleEn: 'Adult ADHD Self-Report Scale (ASRS-v1.1) — 18-Item Checklist',
+          titleBm: 'Adult ADHD Self-Report Scale (ASRS-v1.1) — Bahasa Melayu',
+          hasMalay: true,
+          instructionEn: 'Please rate yourself on each of the criteria shown below over the past 6 months. Part A (Q1–Q6) shaded threshold boxes identify symptoms most predictive of adult ADHD.',
+          instructionBm: 'Sila jawab soalan-soalan berikut pada setiap kriteria yang menjelaskan dengan tepat perihal diri anda dalam tempoh 6 bulan yang lalu. Bahagian A (S1–S6) mengenal pasti gejala utama ADHD dewasa.',
+          optionsEn: ['Never (0)', 'Rarely (1)', 'Sometimes (2)', 'Often (3)', 'Very Often (4)'],
+          optionsBm: ['Tidak Pernah (0)', 'Jarang (1)', 'Kadang-kadang (2)', 'Kerap (3)', 'Sangat Kerap (4)'],
+          shadedMinIndex: [2, 2, 2, 3, 3, 3, 3, 3, 2, 3, 3, 2, 3, 3, 3, 2, 3, 2],
+          itemsEn: [
+            'How often do you have trouble wrapping up the final details of a project, once the challenging parts have been done?',
+            'How often do you have difficulty getting things in order when you have to do a task that requires organization?',
+            'How often do you have problems remembering appointments or obligations?',
+            'When you have a task that requires a lot of thought, how often do you avoid or delay getting started?',
+            'How often do you fidget or squirm with your hands or feet when you have to sit down for a long time?',
+            'How often do you feel overly active and compelled to do things, like you were driven by a motor?',
+            'How often do you make careless mistakes when you have to work on a boring or difficult project?',
+            'How often do you have difficulty keeping your attention when you are doing boring or repetitive work?',
+            'How often do you have difficulty concentrating on what people say to you, even when they are speaking to you directly?',
+            'How often do you misplace or have difficulty finding things at home or at work?',
+            'How often are you distracted by activity or noise around you?',
+            'How often do you leave your seat in meetings or other situations in which you are expected to remain seated?',
+            'How often do you feel restless or fidgety?',
+            'How often do you have difficulty unwinding and relaxing when you have time to yourself?',
+            'How often do you find yourself talking too much when you are in social situations?',
+            "When you're in a conversation, how often do you find yourself finishing the sentences of the people you are talking to, before they can finish them themselves?",
+            'How often do you have difficulty waiting your turn in situations when turn taking is required?',
+            'How often do you interrupt others when they are busy?'
+          ],
+          itemsBm: [
+            'Berapa kerapkah anda menghadapi kesukaran melengkapkan hasil akhir sesuatu kerja atau projek setelah anda melepasi bahagian kerja atau projek yang paling mencabar?',
+            'Berapa kerapkah anda mengalami kesukaran untuk melakukan sesuatu tugas mengikut urutan jika tugas perlu dilaksanakan secara tersusun?',
+            'Berapa kerapkah anda mengalami masalah mengingati tarikh temu janji atau kewajipan yang perlu anda lakukan?',
+            'Dalam tugas yang memerlukan anda untuk banyak berfikir, berapa kerapkah anda akan mengelak atau bertangguh untuk memulakan tugas tersebut?',
+            'Berapa kerapkah anda menggerak-gerakkan tangan atau kaki apabila anda perlu duduk untuk tempoh yang lama?',
+            'Berapa kerapkah anda berasa terlalu aktif atau berasa terdorong untuk melakukan sesuatu seolah-olah anda digerakkan oleh enjin bermotor?',
+            'Berapa kerapkah anda melakukan kesalahan kerana cuai ketika melakukan pekerjaan yang sukar atau membosankan?',
+            'Berapa kerapkah anda sukar memberikan tumpuan apabila melakukan tugasan yang membosankan atau berulang-ulang?',
+            'Berapa kerapkah anda mempunyai kesukaran memberi tumpuan pada apa yang dibualkan walaupun orang yang bercakap itu berada di hadapan anda?',
+            'Berapa kerapkah anda tersalah meletakkan barang atau sukar mencari semula barang di rumah atau di tempat kerja?',
+            'Berapa kerapkah tumpuan anda terganggu oleh aktiviti atau bunyi bising yang berlaku di sekeliling anda?',
+            'Berapa kerapkah anda meninggalkan tempat duduk anda ketika bermesyuarat atau di dalam situasi yang memerlukan anda untuk duduk dalam tempoh yang lama?',
+            'Berapa kerapkah anda berasa resah atau gelisah?',
+            'Berapa kerapkah anda mengalami kesukaran untuk bersantai atau berehat ketika anda mempunyai waktu lapang?',
+            'Berapa kerapkah anda berasa bahawa anda telah bercakap berlebihan dengan orang lain?',
+            'Semasa perbualan, berapa kerapkah anda dapati yang anda sering menyambung dan menghabiskan ayat percakapan orang yang sedang bercakap dengan anda sebelum dia sendiri menghabiskan percakapan?',
+            'Berapa kerapkah anda mengalami kesukaran untuk menunggu giliran dalam situasi yang memerlukan anda berbuat begitu?',
+            'Berapa kerapkah anda mencampuri urusan orang lain ketika mereka sedang sibuk?'
+          ]
+        },
+
+        asrs5: {
+          code: 'ASRS-5',
+          titleEn: 'Adult ADHD Self-Report Screening Scale for DSM-5 (ASRS-5)',
+          titleBm: 'Skala Saringan Kendiri ADHD Dewasa DSM-5 (ASRS-5) — Versi Inggeris',
+          hasMalay: false,
+          instructionEn: 'Check the box that best describes how you have felt and conducted yourself over the past 6 months (for people aged 18 years or older).',
+          instructionBm: 'Sila tandakan kotak yang paling tepat menggambarkan perasaan dan tingkah laku anda sepanjang 6 bulan yang lalu (untuk individu berumur 18 tahun ke atas).',
+          optionsEn: ['Never (0)', 'Rarely (1)', 'Sometimes (2)', 'Often (3)', 'Very Often (4)'],
+          optionsBm: ['Never (0)', 'Rarely (1)', 'Sometimes (2)', 'Often (3)', 'Very Often (4)'],
+          itemsEn: [
+            'How often do you have difficulty concentrating on what people are saying to you even when they are speaking to you directly?',
+            'How often do you leave your seat in meetings or other situations in which you are expected to remain seated?',
+            'How often do you have difficulty unwinding and relaxing when you have time to yourself?',
+            "When you're in a conversation, how often do you find yourself finishing the sentences of the people you are talking to before they can finish them themselves?",
+            'How often do you put things off until the last minute?',
+            'How often do you depend on others to keep your life in order and attend to details?'
+          ],
+          itemsBm: [
+            'How often do you have difficulty concentrating on what people are saying to you even when they are speaking to you directly?',
+            'How often do you leave your seat in meetings or other situations in which you are expected to remain seated?',
+            'How often do you have difficulty unwinding and relaxing when you have time to yourself?',
+            "When you're in a conversation, how often do you find yourself finishing the sentences of the people you are talking to before they can finish them themselves?",
+            'How often do you put things off until the last minute?',
+            'How often do you depend on others to keep your life in order and attend to details?'
+          ]
+        },
+
+        pmq9: {
+          code: 'PMQ-9',
+          titleEn: 'Patient Mania Questionnaire-9 (PMQ-9)',
+          titleBm: 'Soal Selidik Mania Pesakit-9 (PMQ-9) — Versi Inggeris',
+          hasMalay: false,
+          instructionEn: 'Over the past week, how often have you experienced the following?',
+          instructionBm: 'Sepanjang minggu lalu, berapa kerapkah anda mengalami perkara berikut?',
+          optionsEn: ['Not at all (0)', 'Several Days (1)', 'More Than Half of Days (2)', 'Nearly Every Day (3)'],
+          optionsBm: ['Not at all (0)', 'Several Days (1)', 'More Than Half of Days (2)', 'Nearly Every Day (3)'],
+          itemsEn: [
+            'Had little or no sleep, and still felt energized',
+            'Felt easily irritated',
+            'Felt overactive',
+            'Acted impulsively or done things without thinking about consequences',
+            'Felt sped up or restless',
+            'Been easily distracted',
+            'Felt pressure to keep talking or been told by someone you are more talkative',
+            'Felt argumentative',
+            'Had racing thoughts'
+          ],
+          itemsBm: [
+            'Had little or no sleep, and still felt energized',
+            'Felt easily irritated',
+            'Felt overactive',
+            'Acted impulsively or done things without thinking about consequences',
+            'Felt sped up or restless',
+            'Been easily distracted',
+            'Felt pressure to keep talking or been told by someone you are more talkative',
+            'Felt argumentative',
+            'Had racing thoughts'
+          ]
+        },
+
+        hcl32: {
+          code: 'HCL-32',
+          titleEn: 'Hypomania Checklist-32 (HCL-32_C)',
+          titleBm: 'Senarai Semak Hipomania-32 (HCL-32_C) — Versi Inggeris',
+          hasMalay: false,
+          instructionEn: 'Please answer the following questions about your feelings and behaviors DURING THE PAST WEEK (or high mood period):',
+          instructionBm: 'Sila jawab soalan berikut mengenai perasaan dan tingkah laku anda SEMASA MINGGU LALU:',
+          itemsEn: [
+            'I need less sleep than usual',
+            'I feel more energetic and more active',
+            'I am more self-confident',
+            'I enjoy my work more',
+            'I am more sociable (make more phone calls, go out more)',
+            'I want to travel and/or do travel more',
+            'I tend to drive faster or take more risks when driving',
+            'I spend more money/too much money',
+            'I take more risks in my daily life (in my work and/or other activities)',
+            'I am physically more active (sports, etc.)',
+            'I plan more activities or projects',
+            'I have more ideas, I am more creative',
+            'I am less shy or inhibited',
+            'I wear more colorful and more extravagant clothes/make-up',
+            'I want to meet or actually do meet more people',
+            'I am more interested in sex, and/or have increased sexual desire',
+            'I am more flirtatious and/or am more sexually active',
+            'I talk more',
+            'I think faster',
+            'I make more jokes or puns when I am talking',
+            'I am more easily distracted',
+            'I engage in lots of new things',
+            'My thoughts jump from topic to topic',
+            'I do things more quickly and/or more easily',
+            'I am more impatient and/or get irritable more easily',
+            'I can be exhausting or irritating for others',
+            'I get into more quarrels',
+            'My mood is higher, more optimistic',
+            'I drink more coffee',
+            'I smoke more cigarettes',
+            'I drink more alcohol',
+            'I take more drugs (sedatives, anxiolytics, stimulants...)'
+          ]
+        },
+
+        mdq: {
+          code: 'MDQ',
+          titleEn: 'The Mood Disorder Questionnaire (MDQ)',
+          titleBm: 'Soal Selidik Kecelaruan Mood / Rasa Hati (MDQ)',
+          hasMalay: true,
+          q1StemEn: '1. Has there ever been a period of time when you were not your usual self and...',
+          q1StemBm: '1. Pernahkah terdapat suatu tempoh apabila anda bukan diri anda yang sebenar dan...',
+          q1StemInfEn: '1. Has there ever been a period of time when you noticed your friend/relative was not their usual self and... (throughout whole life)',
+          q1ItemsEn: [
+            '...you felt so good or so hyper that other people thought you were not your normal self or you were so hyper that you got into trouble?',
+            '...you were so irritable that you shouted at people or started fights or arguments?',
+            '...you felt much more self-confident than usual?',
+            '...you got much less sleep than usual and found you didn’t really miss it?',
+            '...you were much more talkative or spoke much faster than usual?',
+            '...thoughts raced through your head or you couldn’t slow your mind down?',
+            '...you were so easily distracted by things around you that you had trouble concentrating or staying on track?',
+            '...you had much more energy than usual?',
+            '...you were much more active or did many more things than usual?',
+            '...you were much more social or outgoing than usual, for example, you telephoned friends in the middle of the night?',
+            '...you were much more interested in sex than usual?',
+            '...you did things that were unusual for you or that other people might have thought were excessive, foolish, or risky?',
+            '...spending money got you or your family into trouble?'
+          ],
+          q1ItemsInfEn: [
+            '...they seemed to feel so good or so hyper that you thought they weren’t their normal self, or they were so hyper they got into trouble?',
+            '...they were so irritable that they shouted at people or started fights or arguments?',
+            '...they acted much more self-confident than usual?',
+            '...they got much less sleep than usual and seemed to not really miss it?',
+            '...they were much more talkative or spoke faster than usual?',
+            '...they had many ideas at once or their thoughts raced from topic to topic?',
+            '...they were so easily distracted by things around them that you had trouble following their train of thought?',
+            '...they seemed to have much more energy than usual?',
+            '...they were much more active or did many more things than usual?',
+            '...they were much more social or outgoing than usual; for example, telephoning friends in the middle of the night?',
+            '...they were much more interested in sex than usual?',
+            '...they did things that were unusual for them or that you thought were excessive, foolish, or risky?',
+            '...they spent money to the point that it got them or their family into trouble?'
+          ],
+          q1ItemsBm: [
+            '...anda rasa sangat seronok atau terlalu aktif sehingga orang lain berfikir bahawa anda bukan diri anda yang biasa atau terlalu aktif sehingga menyusahkan diri sendiri?',
+            '...anda mudah marah sehinggakan anda menjerit pada orang atau memulakan pergaduhan atau pertelingkahan?',
+            '...anda berasa sangat berkeyakinan diri berbanding biasa?',
+            '...anda sangat kurang tidur berbanding biasa tetapi anda dapati anda tidak rasa pun anda tidak cukup tidur?',
+            '...anda bercakap lebih banyak atau lebih laju dari biasa?',
+            '...fikiran dalam kepala anda menjadi laju atau anda tidak boleh melambatkan fikiran anda?',
+            '...anda terlalu mudah beralih perhatian oleh perkara-perkara di sekeliling anda sehinggakan anda menghadapi masalah untuk menumpukan perhatian atau menetapkan fikiran pada sesuatu perkara?',
+            '...anda mempunyai lebih banyak tenaga berbanding biasa?',
+            '...anda terlebih aktif atau melakukan lebih banyak perkara berbanding biasa?',
+            '...anda terlebih sosial atau mudah bergaul berbanding biasa, misalnya anda menelefon kawan-kawan di tengah-tengah malam?',
+            '...anda terlebih berminat dengan seks berbanding biasa?',
+            '...anda melakukan perkara-perkara yang luar biasa bagi anda atau perkara yang orang lain mungkin anggap adalah berlebih-lebihan, perbuatan bodoh atau berisiko?',
+            '...membelanjakan wang sehingga menyebabkan anda atau keluarga anda dilanda masalah?'
+          ],
+          q2En: '2. If you checked YES to more than one of the above, have several of these ever happened during the same period of time?',
+          q2Bm: '2. Jika anda menandakan YA kepada lebih daripada satu daripada yang di atas, adakah beberapa daripadanya pernah berlaku pada tempoh masa yang sama?',
+          q3En: '3. How much of a problem did any of these cause you — like being unable to work; having family, money or legal troubles; getting into arguments or fights?',
+          q3Bm: '3. Berapa banyakkah masalah yang ia bawa kepada anda — misalnya tidak boleh bekerja; mempunyai masalah keluarga, kewangan atau melanggar undang-undang; terlibat di dalam perbantahan atau pergaduhan?',
+          q3OptionsEn: ['No Problem', 'Minor Problem', 'Moderate Problem', 'Serious Problem'],
+          q3OptionsBm: ['Tiada masalah', 'Masalah kecil', 'Masalah Sederhana', 'Masalah Besar'],
+          q4En: '4. Have any of your blood relatives (i.e. children, siblings, parents, grandparents, aunts, uncles) had manic-depressive illness or bipolar disorder?',
+          q4Bm: '4. Adakah mana-mana saudara-mara kandung (misalnya anak-anak, adik-beradik, ibu bapa, datuk-nenek, ibu saudara, bapa saudara) menghidapi kecelaruan manik-depresif atau penyakit bipolar?',
+          q5En: '5. Has a health professional ever told you that you have manic-depressive illness or bipolar disorder?',
+          q5Bm: '5. Pernahkah mana-mana pengamal perubatan memberitahu anda bahawa anda menghidapi kecelaruan manik-depresif atau penyakit bipolar?'
+        },
+
+        sbqr: {
+          code: 'SBQ-R',
+          titleEn: 'Suicide Behaviors Questionnaire-Revised (SBQ-R)',
+          titleBm: 'Soal Selidik Tingkah Laku Bunuh Diri-Semakan (SBQ-R) — Versi Inggeris',
+          hasMalay: false,
+          instructionEn: 'Please select the statement or phrase that best applies to you for each of the four questions.',
+          instructionBm: 'Sila pilih pernyataan atau frasa yang paling tepat menggambarkan diri anda bagi setiap empat soalan di bawah.',
+          questions: [
+            {
+              qEn: '1. Have you ever thought about or attempted to kill yourself?',
+              options: [
+                { val: 1, label: '1. Never' },
+                { val: 2, label: '2. It was just a brief passing thought' },
+                { val: 3, code: '3a', label: '3a. I have had a plan at least once to kill myself but did not try to do it' },
+                { val: 3, code: '3b', label: '3b. I have had a plan at least once to kill myself and really wanted to die' },
+                { val: 4, code: '4a', label: '4a. I have attempted to kill myself, but did not want to die' },
+                { val: 4, code: '4b', label: '4b. I have attempted to kill myself, and really hoped to die' }
+              ]
+            },
+            {
+              qEn: '2. How often have you thought about killing yourself in the past year?',
+              options: [
+                { val: 1, label: '1. Never' },
+                { val: 2, label: '2. Rarely (1 time)' },
+                { val: 3, label: '3. Sometimes (2 times)' },
+                { val: 4, label: '4. Often (3–4 times)' },
+                { val: 5, label: '5. Very Often (5 or more times)' }
+              ]
+            },
+            {
+              qEn: '3. Have you ever told someone that you were going to commit suicide, or that you might do it?',
+              options: [
+                { val: 1, label: '1. No' },
+                { val: 2, code: '2a', label: '2a. Yes, at one time, but did not really want to die' },
+                { val: 2, code: '2b', label: '2b. Yes, at one time, and really wanted to die' },
+                { val: 3, code: '3a', label: '3a. Yes, more than once, but did not want to do it' },
+                { val: 3, code: '3b', label: '3b. Yes, more than once, and really wanted to do it' }
+              ]
+            },
+            {
+              qEn: '4. How likely is it that you will attempt suicide someday?',
+              options: [
+                { val: 0, label: '0. Never' },
+                { val: 1, label: '1. No chance at all' },
+                { val: 2, label: '2. Rather unlikely' },
+                { val: 3, label: '3. Unlikely' },
+                { val: 4, label: '4. Likely' },
+                { val: 5, label: '5. Rather likely' },
+                { val: 6, label: '6. Very likely' }
+              ]
+            }
+          ]
+        },
+
+        whodas12: {
+          code: 'WHODAS 2.0',
+          titleEn: 'WHO Disability Assessment Schedule 2.0 (12-Item, Self-Administered)',
+          titleBm: 'Jadual Penilaian Kurang Upaya Organisasi Kesihatan Sedunia 2.0 (WHODAS 2.0 — 12 Item)',
+          hasMalay: true,
+          instructionEn: 'Think back over the past 30 days and answer these questions, thinking about how much difficulty you had doing the following activities due to health conditions:',
+          instructionBm: 'Sila fikirkan kembali 30 hari yang lalu dan jawab soalan-soalan berikut dengan memikirkan tahap kesukaran yang anda alami disebabkan keadaan kesihatan:',
+          optionsEn: ['None (0)', 'Mild (1)', 'Moderate (2)', 'Severe (3)', 'Extreme or cannot do (4)'],
+          optionsBm: ['Tiada (0)', 'Ringan (1)', 'Sederhana (2)', 'Teruk (3)', 'Melampau atau tidak dapat dilakukan (4)'],
+          itemsEn: [
+            'S1. Standing for long periods such as 30 minutes?',
+            'S2. Taking care of your household responsibilities?',
+            'S3. Learning a new task, for example, learning how to get to a new place?',
+            'S4. How much of a problem did you have joining in community activities (for example, festivities, religious or other activities) in the same way as anyone else can?',
+            'S5. How much have you been emotionally affected by your health problems?',
+            'S6. Concentrating on doing something for ten minutes?',
+            'S7. Walking a long distance such as a kilometre [or equivalent]?',
+            'S8. Washing your whole body?',
+            'S9. Getting dressed?',
+            'S10. Dealing with people you do not know?',
+            'S11. Maintaining a friendship?',
+            'S12. Your day-to-day work?'
+          ],
+          itemsBm: [
+            'S1. Berdiri untuk jangka masa lama seperti selama 30 minit?',
+            'S2. Menjalankan tanggungjawab anda di rumah?',
+            'S3. Belajar satu tugasan baharu, contohnya, belajar bagaimana untuk pergi ke tempat baharu?',
+            'S4. Berapa banyak masalah yang anda alami dalam menyertai aktiviti-aktiviti komuniti (contohnya, perayaan, keagamaan atau aktiviti lain) dengan cara yang sama seperti orang lain?',
+            'S5. Berapa banyak anda telah dipengaruhi secara emosi oleh keadaan kesihatan anda?',
+            'S6. Menumpu perhatian dalam melakukan sesuatu selama sepuluh minit?',
+            'S7. Berjalan jauh contohnya satu kilometer [atau yang setaraf dengannya]?',
+            'S8. Mencuci seluruh badan anda?',
+            'S9. Berpakaian anda?',
+            'S10. Berinteraksi dengan orang yang tidak kenali?',
+            'S11. Mengekalkan sesebuah persahabatan?',
+            'S12. Kerja/persekolahan harian anda?'
+          ],
+          hItemsEn: [
+            'H1. Overall, in the past 30 days, how many days were these difficulties present? (0–30 days)',
+            'H2. In the past 30 days, for how many days were you totally unable to carry out your usual activities or work because of any health condition? (0–30 days)',
+            'H3. In the past 30 days, not counting the days that you were totally unable, for how many days did you cut back or reduce your usual activities or work because of any health condition? (0–30 days)'
+          ],
+          hItemsBm: [
+            'H1. Secara keseluruhan, sepanjang 30 hari yang lalu, berapakah jumlah hari wujudnya kesukaran ini? (0–30 hari)',
+            'H2. Sepanjang 30 hari yang lalu, berapakah hari anda langsung tidak boleh melakukan aktiviti-aktiviti atau kerja biasa anda disebabkan sebarang keadaan kesihatan? (0–30 hari)',
+            'H3. Sepanjang 30 hari yang lalu, tanpa mengira hari yang anda langsung tidak boleh melakukan aktiviti-aktiviti, berapakah hari anda melakukan sedikit atau mengurangkan aktiviti-aktiviti atau kerja biasa anda disebabkan oleh sebarang keadaan kesihatan? (0–30 hari)'
+          ]
+        },
+
+        wfirs: {
+          code: 'WFIRS-S',
+          titleEn: 'Weiss Functional Impairment Rating Scale – Self-Report (WFIRS-S)',
+          titleBm: 'Weiss Functional Impairment Rating Scale – Self-Report (WFIRS-S) — Versi Inggeris',
+          hasMalay: false,
+          instructionEn: 'Select the rating that best describes how your emotional or behavioural problems have affected each item in the last month (0 = Never or not at all, 1 = Sometimes or somewhat, 2 = Often or much, 3 = Very often or very much, N/A = Not applicable).',
+          instructionBm: 'Pilih penilaian yang paling tepat menggambarkan bagaimana masalah emosi atau tingkah laku anda mempengaruhi setiap perkara dalam bulan lalu:',
+          options: ['0: Never/Not at all', '1: Sometimes/Somewhat', '2: Often/Much', '3: Very often/Very much', 'N/A'],
+          domains: [
+            {
+              key: 'A',
+              name: 'A. FAMILY',
+              items: [
+                'Having problems with family',
+                'Having problems with spouse/partner',
+                'Relying on others to do things for you',
+                'Causing fighting in the family',
+                'Makes it hard for the family to have fun together',
+                'Problems taking care of your family',
+                'Problems balancing your needs against those of your family',
+                'Problems losing control with family'
+              ]
+            },
+            {
+              key: 'B',
+              name: 'B. WORK',
+              items: [
+                'Problems performing required duties',
+                'Problems with getting your work done efficiently',
+                'Problems with your supervisor',
+                'Problems keeping a job',
+                'Getting fired from work',
+                'Problems working in a team',
+                'Problems with your attendance',
+                'Problems with being late',
+                'Problems taking on new tasks',
+                'Problems working to your potential',
+                'Poor performance evaluations'
+              ]
+            },
+            {
+              key: 'C',
+              name: 'C. SCHOOL',
+              items: [
+                'Problems taking notes',
+                'Problems completing assignments',
+                'Problems getting your work done efficiently',
+                'Problems with teachers',
+                'Problems with school administrators',
+                'Problems meeting minimum requirements to stay in school',
+                'Problems with attendance',
+                'Problems with being late',
+                'Problems working to your potential',
+                'Problems with inconsistent grades'
+              ]
+            },
+            {
+              key: 'D',
+              name: 'D. LIFE SKILLS',
+              items: [
+                'Excessive or inappropriate use of internet, video games or TV',
+                'Problems keeping an acceptable appearance',
+                'Problems getting ready to leave the house',
+                'Problems getting to bed',
+                'Problems with nutrition',
+                'Problems with sex',
+                'Problems with sleeping',
+                'Getting hurt or injured',
+                'Avoiding exercise',
+                'Problems keeping regular appointments with doctor/dentist',
+                'Problems keeping up with household chores',
+                'Problems managing money'
+              ]
+            },
+            {
+              key: 'E',
+              name: 'E. SELF-CONCEPT',
+              items: [
+                'Feeling bad about yourself',
+                'Feeling frustrated with yourself',
+                'Feeling discouraged',
+                'Not feeling happy with your life',
+                'Feeling incompetent'
+              ]
+            },
+            {
+              key: 'F',
+              name: 'F. SOCIAL',
+              items: [
+                'Getting into arguments',
+                'Trouble cooperating',
+                'Trouble getting along with people',
+                'Problems having fun with other people',
+                'Problems participating in hobbies',
+                'Problems making friends',
+                'Problems keeping friends',
+                'Saying inappropriate things',
+                'Complaints from neighbours'
+              ]
+            },
+            {
+              key: 'G',
+              name: 'G. RISK',
+              items: [
+                'Aggressive driving',
+                'Doing other things while driving',
+                'Road rage',
+                'Breaking or damaging things',
+                'Doing things that are illegal',
+                'Being involved with the police',
+                'Smoking cigarettes',
+                'Smoking marijuana',
+                'Drinking alcohol',
+                'Taking "street" drugs',
+                'Sex without protection (birth control, condom)',
+                'Sexually inappropriate behaviour',
+                'Being physically aggressive',
+                'Being verbally aggressive'
+              ]
+            }
+          ]
+        },
+
+        gds15: {
+          code: 'GDS-15',
+          titleEn: 'Geriatric Depression Scale (Short Form — 15 Items)',
+          titleBm: 'Skala Kemurungan Geriatrik (Bentuk Ringkas — 15 Item)',
+          hasMalay: true,
+          instructionEn: 'Choose the best answer for how you have felt over the past week. (1 point scored for depression-indicative responses; score ≥ 5 suggests depression).',
+          instructionBm: 'Pilih jawapan yang paling tepat menggambarkan perasaan anda sepanjang minggu lalu. (Skor ≥ 5 mencadangkan kemurungan).',
+          depressiveAnswer: ['no', 'yes', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'yes'],
+          itemsEn: [
+            'Are you basically satisfied with your life?',
+            'Have you dropped many of your activities and interests?',
+            'Do you feel that your life is empty?',
+            'Do you often get bored?',
+            'Are you in good spirits most of the time?',
+            'Are you afraid that something bad is going to happen to you?',
+            'Do you feel happy most of the time?',
+            'Do you often feel helpless?',
+            'Do you prefer to stay at home, rather than going out and doing things?',
+            'Do you feel that you have more problems with memory than most?',
+            'Do you think it is wonderful to be alive now?',
+            'Do you feel worthless the way you are now?',
+            'Do you feel full of energy?',
+            'Do you feel that your situation is hopeless?',
+            'Do you think that most people are better off than you are?'
+          ],
+          itemsBm: [
+            'Adakah anda pada asasnya berpuas hati dengan kehidupan anda?',
+            'Adakah anda telah meninggalkan banyak aktiviti dan minat anda?',
+            'Adakah anda berasa hidup anda kosong?',
+            'Adakah anda sering berasa bosan?',
+            'Adakah anda bersemangat baik pada kebanyakan masa?',
+            'Adakah anda takut sesuatu yang buruk akan berlaku kepada anda?',
+            'Adakah anda berasa gembira pada kebanyakan masa?',
+            'Adakah anda sering berasa tidak berdaya?',
+            'Adakah anda lebih suka duduk di rumah daripada keluar melakukan aktiviti?',
+            'Adakah anda berasa anda mempunyai lebih banyak masalah ingatan berbanding kebanyakan orang?',
+            'Adakah anda berfikir bahawa hidup sekarang ini adalah sesuatu yang indah?',
+            'Adakah anda berasa tidak berguna dengan keadaan anda sekarang?',
+            'Adakah anda berasa penuh bertenaga?',
+            'Adakah anda berasa keadaan anda tiada harapan?',
+            'Adakah anda berfikir bahawa kebanyakan orang lebih baik keadaannya daripada anda?'
+          ]
+        }
+      };
+
+      // =========================================================================
+      // 4. PATHWAY & SCALE RESOLUTION
+      // =========================================================================
+      function getActiveScalesForCurrentSelection() {
+        const scaleSet = new Set();
+
+        if (visitType === 'new_case') {
+          scaleSet.add('phq9');
+          scaleSet.add('gad7');
+          scaleSet.add('whodas12');
+          scaleSet.add('mdq');
+          scaleSet.add('sbqr');
+        } else {
+          const conds = selectedFollowUpConditions.length > 0 ? selectedFollowUpConditions : ['depression'];
+
+          conds.forEach(c => {
+            if (c === 'bipolar') {
+              scaleSet.add('phq9');
+              scaleSet.add('gad7');
+              scaleSet.add('pgic');
+              scaleSet.add('pmq9');
+              if (pathwayOptions.fu_bipolar_hcl) scaleSet.add('hcl32');
+              if (pathwayOptions.fu_bipolar_adhd) scaleSet.add('asrs11');
+            } else if (c === 'adhd') {
+              scaleSet.add('phq9');
+              scaleSet.add('gad7');
+              scaleSet.add('pgic');
+              scaleSet.add(pathwayOptions.fu_adhd_screener === 'asrs11' ? 'asrs11' : 'asrs5');
+              if (pathwayOptions.fu_adhd_wfirs) scaleSet.add('wfirs');
+            } else if (c === 'depression' || c === 'anxiety') {
+              scaleSet.add('phq9');
+              scaleSet.add('gad7');
+              scaleSet.add('pgic');
+              if (pathwayOptions.fu_dep_anx_gds) scaleSet.add('gds15');
+            } else if (c === 'schizophrenia') {
+              scaleSet.add('pgic');
+              if (pathwayOptions.fu_schiz_phq_gad) {
+                scaleSet.add('phq9');
+                scaleSet.add('gad7');
+              }
+              if (pathwayOptions.fu_schiz_whodas) {
+                scaleSet.add('whodas12');
+              }
+            }
+          });
+        }
+
+        const CANONICAL_ORDER = [
+          'phq9', 'gad7', 'pgic', 'pmq9', 'hcl32', 'asrs5', 'asrs11',
+          'mdq', 'sbqr', 'whodas12', 'wfirs', 'gds15'
+        ];
+        return CANONICAL_ORDER.filter(id => scaleSet.has(id));
+      }
+
+      function getCurrentPathwaySummaryTitle(isBm) {
+        if (visitType === 'new_case') {
+          return isBm ? 'Kes Baharu (Penilaian Awal)' : 'New Case Assessment';
+        }
+        const conds = selectedFollowUpConditions.length > 0 ? selectedFollowUpConditions : ['depression'];
+        const names = conds.map(id => {
+          const found = FOLLOWUP_CONDITIONS.find(c => c.id === id);
+          return found ? (isBm ? found.titleBm : found.titleEn) : id;
+        });
+        return (isBm ? 'Susulan: ' : 'Follow-Up: ') + names.join(' + ');
+      }
+
+      function getEffectiveLang(scaleId) {
+        if (!SCALES[scaleId].hasMalay) return 'en';
+        if (scaleLangOverride[scaleId]) return scaleLangOverride[scaleId];
+        return globalLang;
+      }
+
+      // =========================================================================
+      // 5. SCORING ENGINE
+      // =========================================================================
+      function calculateScaleScore(scaleId) {
+        switch (scaleId) {
+          case 'phq9': {
+            const answered = responses.phq9.items.filter(v => v !== null).length;
+            const total = responses.phq9.items.reduce((sum, v) => sum + (v || 0), 0);
+            const item9 = responses.phq9.items[8] || 0;
+            let interpEn = 'Minimal (0–4)';
+            let interpBm = 'Minimal (0–4)';
+            let badgeClass = 'bg-teal-100 text-teal-800';
+            if (total >= 20) {
+              interpEn = 'Severe Depression (20–27)';
+              interpBm = 'Kemurungan Teruk (20–27)';
+              badgeClass = 'bg-rose-100 text-rose-800';
+            } else if (total >= 15) {
+              interpEn = 'Moderately Severe (15–19)';
+              interpBm = 'Agak Teruk (15–19)';
+              badgeClass = 'bg-rose-100 text-rose-800';
+            } else if (total >= 10) {
+              interpEn = 'Moderate Depression (10–14)';
+              interpBm = 'Kemurungan Sederhana (10–14)';
+              badgeClass = 'bg-amber-100 text-amber-800';
+            } else if (total >= 5) {
+              interpEn = 'Mild Depression (5–9)';
+              interpBm = 'Kemurungan Ringan (5–9)';
+              badgeClass = 'bg-sky-100 text-sky-800';
+            }
+            return {
+              completed: answered === 9,
+              progress: answered + '/9',
+              scoreText: total + ' / 27',
+              interpEn,
+              interpBm,
+              badgeClass,
+              total,
+              item9,
+              difficulty: responses.phq9.difficulty
+            };
+          }
+
+          case 'gad7': {
+            const answered = responses.gad7.items.filter(v => v !== null).length;
+            const total = responses.gad7.items.reduce((sum, v) => sum + (v || 0), 0);
+            let interpEn = 'Minimal Anxiety (0–4)';
+            let interpBm = 'Kebimbangan Minimal (0–4)';
+            let badgeClass = 'bg-teal-100 text-teal-800';
+            if (total >= 15) {
+              interpEn = 'Severe Anxiety (15–21)';
+              interpBm = 'Kebimbangan Teruk (15–21)';
+              badgeClass = 'bg-rose-100 text-rose-800';
+            } else if (total >= 10) {
+              interpEn = 'Moderate Anxiety (10–14)';
+              interpBm = 'Kebimbangan Sederhana (10–14)';
+              badgeClass = 'bg-amber-100 text-amber-800';
+            } else if (total >= 5) {
+              interpEn = 'Mild Anxiety (5–9)';
+              interpBm = 'Kebimbangan Ringan (5–9)';
+              badgeClass = 'bg-sky-100 text-sky-800';
+            }
+            return {
+              completed: answered === 7,
+              progress: answered + '/7',
+              scoreText: total + ' / 21',
+              interpEn,
+              interpBm,
+              badgeClass,
+              total,
+              difficulty: responses.gad7.difficulty
+            };
+          }
+
+          case 'pgic': {
+            const s = responses.pgic.score;
+            if (s === null) {
+              return {
+                completed: false,
+                progress: '0/1',
+                scoreText: '— / 7',
+                interpEn: 'Awaiting rating',
+                interpBm: 'Menunggu penilaian',
+                badgeClass: 'bg-slate-100 text-slate-600',
+                score: null
+              };
+            }
+            const sig = s >= 5;
+            return {
+              completed: true,
+              progress: '1/1',
+              scoreText: s + ' / 7',
+              interpEn: sig ? 'Significant Favorable Change (5–7)' : 'No Significant Change (1–4)',
+              interpBm: sig ? 'Perubahan Positif Ketara (5–7)' : 'Tiada Perubahan Ketara (1–4)',
+              badgeClass: sig ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800',
+              score: s
+            };
+          }
+
+          case 'asrs11': {
+            const answered = responses.asrs11.items.filter(v => v !== null).length;
+            let partAShaded = 0;
+            let partBShaded = 0;
+            responses.asrs11.items.forEach((val, idx) => {
+              if (val !== null && val >= SCALES.asrs11.shadedMinIndex[idx]) {
+                if (idx < 6) partAShaded++;
+                else partBShaded++;
+              }
+            });
+            const consistent = partAShaded >= 4;
+            return {
+              completed: answered === 18,
+              progress: answered + '/18',
+              scoreText: 'Part A: ' + partAShaded + '/6',
+              interpEn: consistent ? 'Highly Consistent with ADHD (Part A ≥4)' : 'Below Part A Threshold (<4)',
+              interpBm: consistent ? 'Sangat Konsisten dengan ADHD (Bhg A ≥4)' : 'Bawah Ambang Bhg A (<4)',
+              badgeClass: consistent ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800',
+              partAShaded,
+              partBShaded
+            };
+          }
+
+          case 'asrs5': {
+            const answered = responses.asrs5.items.filter(v => v !== null).length;
+            const total = responses.asrs5.items.reduce((sum, v) => sum + (v || 0), 0);
+            const pos = total >= 14;
+            return {
+              completed: answered === 6,
+              progress: answered + '/6',
+              scoreText: total + ' / 24',
+              interpEn: pos ? 'Positive DSM-5 ADHD Screen (≥14)' : 'Negative Screen (<14)',
+              interpBm: pos ? 'Saringan Positif ADHD DSM-5 (≥14)' : 'Saringan Negatif (<14)',
+              badgeClass: pos ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800',
+              total
+            };
+          }
+
+          case 'pmq9': {
+            const answered = responses.pmq9.items.filter(v => v !== null).length;
+            const total = responses.pmq9.items.reduce((sum, v) => sum + (v || 0), 0);
+            let interpEn = 'Minimal / None (0–4)';
+            let interpBm = 'Minimal / Tiada (0–4)';
+            let badgeClass = 'bg-teal-100 text-teal-800';
+            if (total >= 15) {
+              interpEn = 'Marked Manic Symptoms (≥15)';
+              interpBm = 'Gejala Mania Ketara (≥15)';
+              badgeClass = 'bg-rose-100 text-rose-800';
+            } else if (total >= 8) {
+              interpEn = 'Moderate Hypomanic/Manic Symptoms (8–14)';
+              interpBm = 'Gejala Hipomania/Mania Sederhana (8–14)';
+              badgeClass = 'bg-amber-100 text-amber-800';
+            } else if (total >= 5) {
+              interpEn = 'Mild Elevation (5–7)';
+              interpBm = 'Peningkatan Ringan (5–7)';
+              badgeClass = 'bg-sky-100 text-sky-800';
+            }
+            return {
+              completed: answered === 9,
+              progress: answered + '/9',
+              scoreText: total + ' / 27',
+              interpEn,
+              interpBm,
+              badgeClass,
+              total
+            };
+          }
+
+          case 'hcl32': {
+            const answered = responses.hcl32.items.filter(v => v !== null).length;
+            const yesCount = responses.hcl32.items.filter(v => v === 'yes').length;
+            const pos = yesCount >= 14;
+            return {
+              completed: answered === 32,
+              progress: answered + '/32',
+              scoreText: yesCount + ' / 32',
+              interpEn: pos ? 'Hypomanic Features Indicated (≥14)' : 'Below Cutoff (<14)',
+              interpBm: pos ? 'Ciri Hipomania Dikesan (≥14)' : 'Bawah Ambang (<14)',
+              badgeClass: pos ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800',
+              yesCount
+            };
+          }
+
+          case 'mdq': {
+            const q1Answered = responses.mdq.q1.filter(v => v !== null).length;
+            const yesCount = responses.mdq.q1.filter(v => v === 'yes').length;
+            const coOccur = responses.mdq.q2 === 'yes';
+            const probLevel = responses.mdq.q3;
+            const modOrSerious = (probLevel === 2 || probLevel === 3);
+            const screenPos = (yesCount >= 7) && coOccur && modOrSerious;
+            const completed = (q1Answered === 13) && (responses.mdq.q2 !== null) && (responses.mdq.q3 !== null);
+            return {
+              completed,
+              progress: q1Answered + '/13 + Q2–3',
+              scoreText: yesCount + '/13 Yes',
+              interpEn: screenPos ? 'Positive Bipolar Screen (≥7 + Co-occur + Mod/Serious)' : 'Negative Bipolar Screen',
+              interpBm: screenPos ? 'Saringan Positif Bipolar (≥7 + Serentak + Sederhana/Besar)' : 'Saringan Negatif Bipolar',
+              badgeClass: screenPos ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800',
+              yesCount,
+              coOccur,
+              probLevel,
+              screenPos
+            };
+          }
+
+          case 'sbqr': {
+            const vals = [responses.sbqr.q1, responses.sbqr.q2, responses.sbqr.q3, responses.sbqr.q4];
+            const answered = vals.filter(v => v !== null).length;
+            const total = vals.reduce((sum, v) => sum + (v !== null ? v.val : 0), 0);
+            const highRisk = answered > 0 && total >= 7;
+            return {
+              completed: answered === 4,
+              progress: answered + '/4',
+              scoreText: (answered > 0 ? total : '—') + ' / 18',
+              interpEn: highRisk ? 'Elevated Suicide Risk (≥7)' : 'Below Clinical Cutoff (<7)',
+              interpBm: highRisk ? 'Risiko Bunuh Diri Meningkat (≥7)' : 'Bawah Ambang Klinikal (<7)',
+              badgeClass: highRisk ? 'bg-rose-100 text-rose-800' : 'bg-teal-100 text-teal-800',
+              total,
+              highRisk
+            };
+          }
+
+          case 'whodas12': {
+            const answered = responses.whodas12.items.filter(v => v !== null).length;
+            const total = responses.whodas12.items.reduce((sum, v) => sum + (v || 0), 0);
+            const pct = Math.round((total / 48) * 100);
+            let interpEn = 'No / Minimal Disability (0–4)';
+            let interpBm = 'Tiada / Kurang Upaya Minimal (0–4)';
+            let badgeClass = 'bg-teal-100 text-teal-800';
+            if (total >= 25) {
+              interpEn = 'Severe Disability (' + pct + '%)';
+              interpBm = 'Kurang Upaya Teruk (' + pct + '%)';
+              badgeClass = 'bg-rose-100 text-rose-800';
+            } else if (total >= 10) {
+              interpEn = 'Moderate Disability (' + pct + '%)';
+              interpBm = 'Kurang Upaya Sederhana (' + pct + '%)';
+              badgeClass = 'bg-amber-100 text-amber-800';
+            } else if (total >= 5) {
+              interpEn = 'Mild Disability (' + pct + '%)';
+              interpBm = 'Kurang Upaya Ringan (' + pct + '%)';
+              badgeClass = 'bg-sky-100 text-sky-800';
+            }
+            return {
+              completed: answered === 12,
+              progress: answered + '/12',
+              scoreText: total + ' / 48',
+              interpEn,
+              interpBm,
+              badgeClass,
+              total,
+              h1: responses.whodas12.h1,
+              h2: responses.whodas12.h2,
+              h3: responses.whodas12.h3
+            };
+          }
+
+          case 'wfirs': {
+            let totalScore = 0;
+            let validCount = 0;
+            let count2or3 = 0;
+            const domainSummaries = {};
+
+            SCALES.wfirs.domains.forEach(dom => {
+              const arr = responses.wfirs[dom.key];
+              let dSum = 0;
+              let dValid = 0;
+              let d23 = 0;
+              arr.forEach(v => {
+                if (typeof v === 'number') {
+                  dSum += v;
+                  dValid++;
+                  if (v >= 2) d23++;
+                }
+              });
+              totalScore += dSum;
+              validCount += dValid;
+              count2or3 += d23;
+              domainSummaries[dom.key] = {
+                sum: dSum,
+                valid: dValid,
+                mean: dValid > 0 ? (dSum / dValid).toFixed(2) : '—',
+                count2or3: d23
+              };
+            });
+
+            const meanScore = validCount > 0 ? (totalScore / validCount).toFixed(2) : '0.00';
+            const impaired = count2or3 >= 2;
+            return {
+              completed: validCount >= 10,
+              progress: validCount + ' rated',
+              scoreText: 'Mean ' + meanScore,
+              interpEn: 'Total: ' + totalScore + ' | Items ≥2: ' + count2or3,
+              interpBm: 'Jumlah: ' + totalScore + ' | Item ≥2: ' + count2or3,
+              badgeClass: impaired ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800',
+              totalScore,
+              meanScore,
+              count2or3,
+              domainSummaries
+            };
+          }
+
+          case 'gds15': {
+            const answered = responses.gds15.items.filter(v => v !== null).length;
+            let total = 0;
+            responses.gds15.items.forEach((ans, idx) => {
+              if (ans !== null && ans === SCALES.gds15.depressiveAnswer[idx]) {
+                total++;
+              }
+            });
+            const positive = total >= 5;
+            return {
+              completed: answered === 15,
+              progress: answered + '/15',
+              scoreText: total + ' / 15',
+              interpEn: positive ? 'Suggests Depression (≥5)' : 'Normal Range (<5)',
+              interpBm: positive ? 'Mencadangkan Kemurungan (≥5)' : 'Julat Normal (<5)',
+              badgeClass: positive ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800',
+              total,
+              positive
+            };
+          }
+
+          default:
+            return { completed: false, progress: '0/0', scoreText: '—', interpEn: '', interpBm: '', badgeClass: 'bg-slate-100 text-slate-700' };
+        }
+      }
+
+      // =========================================================================
+      // 6. URL PAYLOAD ENCODING / DECODING (CLINICIAN <-> PATIENT HANDOFF)
+      // =========================================================================
+      function encodePayload(obj) {
+        try {
+          const json = JSON.stringify(obj);
+          const bytes = new TextEncoder().encode(json);
+          let bin = '';
+          bytes.forEach(b => { bin += String.fromCharCode(b); });
+          return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function decodePayload(str) {
+        try {
+          let b64 = str.trim().replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          const bin = atob(b64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const json = new TextDecoder().decode(bytes);
+          return JSON.parse(json);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function getBaseCleanUrl() {
+        return window.location.origin + window.location.pathname;
+      }
+
+      function buildPatientAssignmentUrl() {
+        const payload = {
+          v: 1,
+          l: globalLang,
+          vt: visitType,
+          fc: selectedFollowUpConditions,
+          opt: pathwayOptions
+        };
+        const token = encodePayload(payload);
+        return getBaseCleanUrl() + '?assign=' + token;
+      }
+
+      function buildClinicianReturnUrl() {
+        const activeScales = getActiveScalesForCurrentSelection();
+        const packedResponses = {};
+        activeScales.forEach(id => {
+          packedResponses[id] = responses[id];
+        });
+        const payload = {
+          v: 1,
+          ts: new Date().toISOString(),
+          l: globalLang,
+          vt: visitType,
+          fc: selectedFollowUpConditions,
+          opt: pathwayOptions,
+          r: packedResponses
+        };
+        const token = encodePayload(payload);
+        return getBaseCleanUrl() + '?result=' + token;
+      }
+
+      function applyIncomingPayload(payload, modeType) {
+        if (!payload || typeof payload !== 'object') return false;
+        if (payload.l === 'en' || payload.l === 'bm') globalLang = payload.l;
+        if (payload.vt === 'new_case' || payload.vt === 'follow_up') visitType = payload.vt;
+        if (Array.isArray(payload.fc) && payload.fc.length > 0) {
+          selectedFollowUpConditions = payload.fc.slice();
+        }
+        if (payload.opt && typeof payload.opt === 'object') {
+          Object.assign(pathwayOptions, payload.opt);
+          responses.mdq.mode = pathwayOptions.new_case_mdq_mode || 'self';
+        }
+        if (modeType === 'result' && payload.r && typeof payload.r === 'object') {
+          Object.keys(payload.r).forEach(k => {
+            if (responses[k]) {
+              responses[k] = payload.r[k];
+            }
+          });
+          portalRole = 'clinician';
+          isPatientLockedSession = false;
+          const banner = document.getElementById('clinicianReceivedBanner');
+          const timeEl = document.getElementById('clinicianReceivedTime');
+          if (banner) banner.classList.remove('hidden');
+          if (timeEl && payload.ts) {
+            timeEl.textContent = 'Submitted: ' + new Date(payload.ts).toLocaleString();
+          }
+        } else if (modeType === 'assign') {
+          portalRole = 'patient';
+          isPatientLockedSession = true;
+        }
+        const activeScales = getActiveScalesForCurrentSelection();
+        activeTabScale = activeScales[0] || 'phq9';
+        return true;
+      }
+
+      function parseUrlOnStartup() {
+        const params = new URLSearchParams(window.location.search);
+        const assignParam = params.get('assign');
+        const resultParam = params.get('result');
+        if (resultParam) {
+          const data = decodePayload(resultParam);
+          if (data) applyIncomingPayload(data, 'result');
+        } else if (assignParam) {
+          const data = decodePayload(assignParam);
+          if (data) applyIncomingPayload(data, 'assign');
+        }
+      }
+
+      // =========================================================================
+      // 7. EVENT ACTIONS
+      // =========================================================================
+      function setPortalRole(role) {
+        portalRole = role;
+        if (role === 'clinician') {
+          isPatientLockedSession = false;
+        }
+        renderAll();
+      }
+
+      function setGlobalLang(lang) {
+        globalLang = lang;
+        renderAll();
+      }
+
+      function setVisitType(type) {
+        visitType = type;
+        if (visitType === 'follow_up' && selectedFollowUpConditions.length === 0) {
+          selectedFollowUpConditions = ['depression'];
+        }
+        const activeScales = getActiveScalesForCurrentSelection();
+        if (!activeScales.includes(activeTabScale)) {
+          activeTabScale = activeScales[0] || 'phq9';
+        }
+        renderAll();
+      }
+
+      function toggleFollowUpCondition(condId) {
+        const idx = selectedFollowUpConditions.indexOf(condId);
+        if (idx >= 0) {
+          if (selectedFollowUpConditions.length > 1) {
+            selectedFollowUpConditions.splice(idx, 1);
+          }
+        } else {
+          selectedFollowUpConditions.push(condId);
+        }
+        const activeScales = getActiveScalesForCurrentSelection();
+        if (!activeScales.includes(activeTabScale)) {
+          activeTabScale = activeScales[0] || 'phq9';
+        }
+        renderAll();
+      }
+
+      function setViewMode(mode) {
+        viewMode = mode;
+        renderAll();
+      }
+
+      // =========================================================================
+      // 8. DOM RENDERING FUNCTIONS
+      // =========================================================================
+      function renderAll() {
+        updatePortalVisibility();
+        updateStaticUiTranslations();
+        if (portalRole === 'patient') {
+          renderPatientPortal();
+        } else {
+          renderConditionGrid();
+          renderPathwayBanner();
+          updateClinicianAssignLinks();
+          renderTabsBar();
+          renderQuestionnaires();
+          updateSummary();
+        }
+      }
+
+      function updatePortalVisibility() {
+        const ptView = document.getElementById('patientPortalView');
+        const clView = document.getElementById('clinicianWorkspaceView');
+        const roleClBtn = document.getElementById('roleClinicianBtn');
+        const rolePtBtn = document.getElementById('rolePatientBtn');
+        const roleSwitcherBox = document.getElementById('roleSwitcherBox');
+
+        if (isPatientLockedSession) {
+          roleSwitcherBox.classList.add('hidden');
+        } else {
+          roleSwitcherBox.classList.remove('hidden');
+        }
+
+        if (portalRole === 'patient') {
+          ptView.classList.remove('hidden');
+          clView.classList.add('hidden');
+          rolePtBtn.className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-teal-600 text-white shadow-sm transition';
+          roleClBtn.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition';
+        } else {
+          ptView.classList.add('hidden');
+          clView.classList.remove('hidden');
+          roleClBtn.className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-teal-600 text-white shadow-sm transition';
+          rolePtBtn.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white transition';
+        }
+      }
+
+      function updateClinicianAssignLinks() {
+        const assignUrl = buildPatientAssignmentUrl();
+        const urlInput = document.getElementById('patientAssignUrlInput');
+        if (urlInput) urlInput.value = assignUrl;
+        const qrImg = document.getElementById('assignQrImg');
+        if (qrImg) {
+          qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(assignUrl);
+        }
+      }
+
+      function renderPatientPortal() {
+        const isBm = globalLang === 'bm';
+        const activeScales = getActiveScalesForCurrentSelection();
+        if (!activeScales.includes(activeTabScale)) {
+          activeTabScale = activeScales[0] || 'phq9';
+        }
+
+        document.getElementById('ptLangEnBtn').className = !isBm
+          ? 'px-3 py-1.5 rounded-md text-xs font-bold bg-white text-teal-900 shadow-sm transition'
+          : 'px-3 py-1.5 rounded-md text-xs font-semibold text-teal-100 hover:text-white transition';
+        document.getElementById('ptLangBmBtn').className = isBm
+          ? 'px-3 py-1.5 rounded-md text-xs font-bold bg-white text-teal-900 shadow-sm transition'
+          : 'px-3 py-1.5 rounded-md text-xs font-semibold text-teal-100 hover:text-white transition';
+
+        document.getElementById('ptPortalBadge').textContent = isBm ? 'PORTAL SOAL SELIDIK PESAKIT' : 'PATIENT QUESTIONNAIRE PORTAL';
+        document.getElementById('ptPortalTitle').textContent = isBm ? 'Soal Selidik Pesakit Luar Ditetapkan' : 'Assigned Outpatient Questionnaires';
+        document.getElementById('ptPortalSubtitle').textContent = isBm
+          ? 'Sila jawab semua soalan dengan jujur. Setelah selesai, tekan Hantar untuk menghantar keputusan kepada doktor anda.'
+          : 'Please answer all questions honestly. When finished, tap Submit to send your results back to your doctor.';
+        document.getElementById('ptAssignedLabel').textContent = isBm ? 'Pakej Ditetapkan:' : 'Assigned Pack:';
+        document.getElementById('ptAssignedSummary').textContent = getCurrentPathwaySummaryTitle(isBm);
+
+        document.getElementById('ptSubmitHeading').textContent = isBm
+          ? 'Sedia untuk menghantar jawapan anda kepada doktor?'
+          : 'Ready to send your responses to your clinician?';
+        document.getElementById('ptSubmitDesc').textContent = isBm
+          ? 'Menekan butang hantar akan menjana pautan balasan & kod QR bersama skor automatik untuk doktor anda.'
+          : 'Tapping submit generates your secure return link & handoff code with calculated scores for your doctor.';
+        document.getElementById('ptSubmitBtn').textContent = isBm
+          ? 'Selesai & Hantar kepada Doktor'
+          : 'Complete & Send to Clinician';
+
+        // Patient Stepper Tabs
+        const ptTabs = document.getElementById('ptScaleTabsBar');
+        ptTabs.innerHTML = '';
+        let completedCount = 0;
+
+        activeScales.forEach((scaleId, idx) => {
+          const sc = calculateScaleScore(scaleId);
+          if (sc.completed) completedCount++;
+          const isSel = activeTabScale === scaleId;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSel
+            ? 'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white shadow-sm transition'
+            : 'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition';
+
+          const stepNum = document.createElement('span');
+          stepNum.textContent = (idx + 1) + '. ' + SCALES[scaleId].code;
+
+          const statusSpan = document.createElement('span');
+          statusSpan.className = sc.completed
+            ? (isSel ? 'px-1.5 py-0.5 rounded text-[10px] bg-white text-teal-800 font-extrabold' : 'px-1.5 py-0.5 rounded text-[10px] bg-teal-100 text-teal-800 font-bold')
+            : (isSel ? 'px-1.5 py-0.5 rounded text-[10px] bg-teal-600 text-teal-100' : 'px-1.5 py-0.5 rounded text-[10px] bg-slate-200 text-slate-600');
+          statusSpan.textContent = sc.completed ? '✓' : sc.progress;
+
+          btn.appendChild(stepNum);
+          btn.appendChild(statusSpan);
+          btn.addEventListener('click', () => {
+            activeTabScale = scaleId;
+            renderAll();
+          });
+          ptTabs.appendChild(btn);
+        });
+
+        document.getElementById('ptCompletionPill').textContent = completedCount + ' / ' + activeScales.length + (isBm ? ' Selesai' : ' Completed');
+
+        // Render active patient questionnaire card (without exposing clinical severity badges)
+        const ptContainer = document.getElementById('ptQuestionnairesContainer');
+        ptContainer.innerHTML = '';
+        const scaleId = activeTabScale;
+        const scale = SCALES[scaleId];
+        const effLang = getEffectiveLang(scaleId);
+        const scaleIsBm = effLang === 'bm';
+
+        const section = document.createElement('section');
+        section.className = 'bg-white rounded-xl border border-slate-200 card-shadow overflow-hidden';
+
+        const header = document.createElement('div');
+        header.className = 'bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2';
+
+        const leftHead = document.createElement('div');
+        leftHead.className = 'flex items-center gap-2.5';
+
+        const badgeCode = document.createElement('span');
+        badgeCode.className = 'px-2.5 py-1 rounded-md bg-teal-700 text-white text-xs font-extrabold tracking-wide';
+        badgeCode.textContent = scale.code;
+
+        const h3 = document.createElement('h3');
+        h3.className = 'text-sm sm:text-base font-bold text-slate-900';
+        h3.textContent = scaleIsBm ? scale.titleBm : scale.titleEn;
+
+        leftHead.appendChild(badgeCode);
+        leftHead.appendChild(h3);
+        header.appendChild(leftHead);
+        section.appendChild(header);
+
+        const body = document.createElement('div');
+        body.className = 'p-5 space-y-4';
+
+        const instr = document.createElement('p');
+        instr.className = 'text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg p-3 leading-relaxed';
+        instr.textContent = scaleIsBm ? scale.instructionBm : scale.instructionEn;
+        body.appendChild(instr);
+
+        if (scaleId === 'phq9') renderLikertScale(body, 'phq9', scaleIsBm, true);
+        else if (scaleId === 'gad7') renderLikertScale(body, 'gad7', scaleIsBm, true);
+        else if (scaleId === 'pgic') renderPgic(body, scaleIsBm);
+        else if (scaleId === 'asrs11') renderAsrs11(body, scaleIsBm);
+        else if (scaleId === 'asrs5') renderLikertScale(body, 'asrs5', scaleIsBm, false);
+        else if (scaleId === 'pmq9') renderLikertScale(body, 'pmq9', scaleIsBm, false);
+        else if (scaleId === 'hcl32') renderHcl32(body);
+        else if (scaleId === 'mdq') renderMdq(body, scaleIsBm);
+        else if (scaleId === 'sbqr') renderSbqr(body);
+        else if (scaleId === 'whodas12') renderWhodas(body, scaleIsBm);
+        else if (scaleId === 'wfirs') renderWfirs(body);
+        else if (scaleId === 'gds15') renderGds15(body, scaleIsBm);
+
+        section.appendChild(body);
+
+        // Prev / Next Navigation for Patient
+        if (activeScales.length > 1) {
+          const currentIndex = activeScales.indexOf(scaleId);
+          const navFooter = document.createElement('div');
+          navFooter.className = 'bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between';
+
+          const prevBtn = document.createElement('button');
+          prevBtn.type = 'button';
+          prevBtn.disabled = currentIndex <= 0;
+          prevBtn.className = currentIndex <= 0
+            ? 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 border border-slate-200 cursor-not-allowed'
+            : 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition';
+          prevBtn.textContent = isBm ? '← Sebelumnya' : '← Previous';
+          prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+              activeTabScale = activeScales[currentIndex - 1];
+              renderAll();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.disabled = currentIndex >= activeScales.length - 1;
+          nextBtn.className = currentIndex >= activeScales.length - 1
+            ? 'px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-300 border border-slate-200 cursor-not-allowed'
+            : 'px-4 py-2 rounded-lg text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 transition';
+          nextBtn.textContent = currentIndex < activeScales.length - 1
+            ? (isBm ? 'Seterusnya (' + SCALES[activeScales[currentIndex + 1]].code + ') →' : 'Next (' + SCALES[activeScales[currentIndex + 1]].code + ') →')
+            : (isBm ? 'Bahagian Terakhir' : 'Final Section');
+          nextBtn.addEventListener('click', () => {
+            if (currentIndex < activeScales.length - 1) {
+              activeTabScale = activeScales[currentIndex + 1];
+              renderAll();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+
+          navFooter.appendChild(prevBtn);
+          navFooter.appendChild(nextBtn);
+          section.appendChild(navFooter);
+        }
+
+        ptContainer.appendChild(section);
+      }
+
+      function handlePatientSubmit() {
+        const isBm = globalLang === 'bm';
+        const returnUrl = buildClinicianReturnUrl();
+        const resultBox = document.getElementById('ptSubmissionResultBox');
+        resultBox.classList.remove('hidden');
+
+        document.getElementById('ptDoneBannerTitle').textContent = isBm
+          ? 'Jawapan Sedia untuk Semakan Doktor'
+          : 'Responses Ready for Clinician Review';
+        document.getElementById('ptDoneBannerDesc').textContent = isBm
+          ? 'Tunjukkan kod QR ini kepada doktor anda, atau salin dan hantar Pautan Balasan kembali ke klinik melalui WhatsApp atau e-mel.'
+          : 'Show this QR code to your doctor, or copy and send the Return Link back to the clinic via WhatsApp or email.';
+        document.getElementById('ptQrCaption').textContent = isBm ? 'Imbasan QR Doktor' : 'Clinician Scan QR';
+        document.getElementById('ptReturnLinkLabel').textContent = isBm
+          ? 'Pautan Balasan Doktor (Mengandungi Skor & Jawapan)'
+          : 'Clinician Return Link (Contains Scores & Answers)';
+        document.getElementById('ptCopyReturnLinkBtn').textContent = isBm ? 'Salin Pautan' : 'Copy Link';
+        document.getElementById('ptOpenClinicianReviewBtn').textContent = isBm
+          ? 'Serahkan Peranti kepada Doktor (Buka Paparan Doktor)'
+          : 'Hand Device to Doctor (Open Clinician View)';
+
+        document.getElementById('ptReturnUrlInput').value = returnUrl;
+        document.getElementById('ptReturnQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(returnUrl);
+
+        const waMsg = (isBm
+          ? 'Salam Doktor, saya telah melengkapkan soal selidik psikiatri HCTM/UKM. Sila buka pautan ini untuk melihat keputusan & skor: '
+          : 'Hello Doctor, I have completed my HCTM/UKM psychiatric questionnaires. Please open this link to view the scores & interpretation: ') + returnUrl;
+        document.getElementById('ptWhatsAppShareBtn').href = 'https://wa.me/?text=' + encodeURIComponent(waMsg);
+
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function updateStaticUiTranslations() {
+        const isBm = globalLang === 'bm';
+
+        document.getElementById('cardLangEn').className = !isBm
+          ? 'min-h-[44px] px-3 py-2 rounded-xl border-2 border-teal-600 bg-teal-50/70 ring-1 ring-teal-600 text-xs sm:text-sm font-extrabold text-teal-950 transition text-center'
+          : 'min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-bold text-slate-700 transition text-center';
+        document.getElementById('cardLangBm').className = isBm
+          ? 'min-h-[44px] px-3 py-2 rounded-xl border-2 border-teal-600 bg-teal-50/70 ring-1 ring-teal-600 text-xs sm:text-sm font-extrabold text-teal-950 transition text-center'
+          : 'min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-bold text-slate-700 transition text-center';
+
+        const isNew = visitType === 'new_case';
+        document.getElementById('visitBtnNew').className = isNew
+          ? 'min-h-[44px] px-3 py-2 rounded-xl border-2 border-teal-600 bg-teal-50/70 ring-1 ring-teal-600 text-xs sm:text-sm font-extrabold text-teal-950 transition text-center'
+          : 'min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-bold text-slate-700 transition text-center';
+        document.getElementById('visitBtnFu').className = !isNew
+          ? 'min-h-[44px] px-3 py-2 rounded-xl border-2 border-teal-600 bg-teal-50/70 ring-1 ring-teal-600 text-xs sm:text-sm font-extrabold text-teal-950 transition text-center'
+          : 'min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-xs sm:text-sm font-bold text-slate-700 transition text-center';
+
+        document.getElementById('visitBtnNew').textContent = isBm ? 'Kes Baharu' : 'New Case';
+        document.getElementById('visitBtnFu').textContent = isBm ? 'Susulan (Follow-Up)' : 'Follow-Up';
+
+        const fuBox = document.getElementById('followUpConditionsBox');
+        if (isNew) {
+          fuBox.classList.add('hidden');
+        } else {
+          fuBox.classList.remove('hidden');
+        }
+
+        document.getElementById('headerTitle').textContent = isBm
+          ? 'Soal Selidik Pesakit Luar Psikiatri & Pemarkahan Klinikal'
+          : 'Psychiatric Outpatient Questionnaires & Clinical Scoring';
+        document.getElementById('headerSubtitle').textContent = isBm
+          ? 'Penilaian kes baharu & susulan mengikut kondisi • Bahasa Melayu & English • Rumusan EMR automatik'
+          : 'New case & condition-based follow-up assessments • English & Bahasa Melayu • Automated EMR clinical summary';
+        document.getElementById('resetBtn').textContent = isBm ? 'Set Semula' : 'Reset All';
+
+        document.getElementById('step1Title').textContent = isBm ? 'Bahasa, Jenis Lawatan & Kondisi' : 'Language, Visit Type & Conditions';
+        document.getElementById('step1Subtitle').textContent = isBm
+          ? 'Pilih Bahasa → Kes Baharu atau Susulan → Pilih Kondisi Susulan'
+          : 'Choose Language → New Case or Follow-Up → Select Follow-Up Condition(s)';
+        document.getElementById('step1VisitLabel').textContent = isBm ? '1B. Jenis Lawatan' : '1B. Visit Type';
+        document.getElementById('selectConditionLabel').textContent = isBm
+          ? '1C. Kondisi Susulan — Boleh Pilih Lebih Dari Satu'
+          : '1C. Follow-Up Condition(s) — Multi-Select';
+        document.getElementById('multiSelectHint').textContent = isBm
+          ? 'Pilih 1 atau lebih; skala yang sama digabungkan secara automatik'
+          : 'Select 1 or more; shared scales merge automatically';
+
+        document.getElementById('step2Title').textContent = isBm ? 'Soal Selidik Ditetapkan' : 'Assigned Questionnaires';
+        document.getElementById('viewModeSingleBtn').textContent = isBm ? 'Satu per Satu (Tab)' : 'One-by-One Tab';
+        document.getElementById('viewModeAllBtn').textContent = isBm ? 'Papar Semua' : 'Show All Stacked';
+
+        document.getElementById('viewModeSingleBtn').className = viewMode === 'single'
+          ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-teal-800 shadow-sm transition'
+          : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        document.getElementById('viewModeAllBtn').className = viewMode === 'all'
+          ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-teal-800 shadow-sm transition'
+          : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+
+        document.getElementById('summaryBadge').textContent = isBm ? 'PEMARKAHAN KLINIKAL LANGSUNG' : 'LIVE CLINICAL SCORING';
+        document.getElementById('copyBtnText').textContent = isBm ? 'Salin Nota Klinikal untuk EMR' : 'Copy Clinical Note for EMR';
+        document.getElementById('clinicianFormsTitle').textContent = isBm ? 'Borang Doktor & Nota Jadual' : 'Clinician Forms & Schedule Notes';
+        document.getElementById('cutoffsTitle').textContent = isBm ? 'Rujukan Skor Ambang Skala' : 'Validated Scale Cutoffs Reference';
+      }
+
+      function renderConditionGrid() {
+        const grid = document.getElementById('conditionGrid');
+        grid.innerHTML = '';
+        const isBm = globalLang === 'bm';
+
+        FOLLOWUP_CONDITIONS.forEach(cond => {
+          const isSelected = selectedFollowUpConditions.includes(cond.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSelected
+            ? 'text-left p-2.5 rounded-xl border-2 border-teal-600 bg-teal-50/70 ring-1 ring-teal-600 transition flex flex-col justify-between'
+            : 'text-left p-2.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition flex flex-col justify-between';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-1';
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'text-xs font-extrabold text-slate-900 leading-tight';
+          titleSpan.textContent = isBm ? cond.titleBm : cond.titleEn;
+
+          const checkBadge = document.createElement('span');
+          checkBadge.className = isSelected
+            ? 'w-4 h-4 rounded bg-teal-700 text-white text-[10px] font-bold flex items-center justify-center shrink-0'
+            : 'w-4 h-4 rounded border border-slate-300 bg-white shrink-0';
+          checkBadge.textContent = isSelected ? '✓' : '';
+
+          topRow.appendChild(titleSpan);
+          topRow.appendChild(checkBadge);
+
+          const sub = document.createElement('span');
+          sub.className = 'text-[10px] text-slate-500 mt-1.5 leading-tight block';
+          sub.textContent = isBm ? cond.subBm : cond.subEn;
+
+          btn.appendChild(topRow);
+          btn.appendChild(sub);
+
+          btn.addEventListener('click', () => toggleFollowUpCondition(cond.id));
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderPathwayBanner() {
+        const banner = document.getElementById('pathwayBanner');
+        banner.innerHTML = '';
+        const isBm = globalLang === 'bm';
+
+        const descP = document.createElement('p');
+        if (visitType === 'new_case') {
+          descP.innerHTML = isBm
+            ? '<strong>Kes Baharu (Penilaian Awal):</strong> Termasuk <strong>PHQ-9</strong> (kemurungan), <strong>GAD-7</strong> (kebimbangan), <strong>WHODAS 2.0</strong> (12-item), <strong>MDQ</strong> (saringan bipolar), dan <strong>SBQ-R</strong> (risiko bunuh diri).'
+            : '<strong>New Case Assessment:</strong> Includes <strong>PHQ-9</strong> (depression), <strong>GAD-7</strong> (anxiety), <strong>WHODAS 2.0</strong> (12-item disability), <strong>MDQ</strong> (bipolar screen), and <strong>SBQ-R</strong> (suicide risk).';
+          banner.appendChild(descP);
+
+          const controls = document.createElement('div');
+          controls.className = 'pt-2 border-t border-teal-200/80 flex flex-wrap items-center gap-2';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'font-bold text-teal-900';
+          lbl.textContent = isBm ? 'Versi MDQ:' : 'MDQ Respondent:';
+          controls.appendChild(lbl);
+
+          const mdqGroup = document.createElement('div');
+          mdqGroup.className = 'inline-flex rounded-lg bg-white p-0.5 border border-teal-200 shadow-sm';
+
+          const btnSelf = document.createElement('button');
+          btnSelf.type = 'button';
+          btnSelf.textContent = isBm ? 'Pesakit Sendiri (MDQ)' : 'Patient Self-Report (MDQ)';
+          btnSelf.className = pathwayOptions.new_case_mdq_mode === 'self'
+            ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-teal-700 text-white transition'
+            : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+          btnSelf.addEventListener('click', () => {
+            pathwayOptions.new_case_mdq_mode = 'self';
+            responses.mdq.mode = 'self';
+            renderAll();
+          });
+
+          const btnInf = document.createElement('button');
+          btnInf.type = 'button';
+          btnInf.textContent = isBm ? 'Informan / Waris (MDQ-Informant)' : 'Informant / Relative (MDQ-Informant)';
+          btnInf.className = pathwayOptions.new_case_mdq_mode === 'informant'
+            ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-teal-700 text-white transition'
+            : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+          btnInf.addEventListener('click', () => {
+            pathwayOptions.new_case_mdq_mode = 'informant';
+            responses.mdq.mode = 'informant';
+            renderAll();
+          });
+
+          mdqGroup.appendChild(btnSelf);
+          mdqGroup.appendChild(btnInf);
+          controls.appendChild(mdqGroup);
+
+          banner.appendChild(controls);
+          return;
+        }
+
+        // Follow-up mode
+        const conds = selectedFollowUpConditions.length > 0 ? selectedFollowUpConditions : ['depression'];
+        const titleStr = getCurrentPathwaySummaryTitle(isBm);
+        const activeCodes = getActiveScalesForCurrentSelection().map(id => SCALES[id].code).join(', ');
+        descP.innerHTML = isBm
+          ? '<strong>' + titleStr + ':</strong> Skala aktif digabungkan: <strong>' + activeCodes + '</strong>.'
+          : '<strong>' + titleStr + ':</strong> Combined active scales: <strong>' + activeCodes + '</strong>.';
+        banner.appendChild(descP);
+
+        const optionsList = [];
+
+        if (conds.includes('bipolar')) {
+          optionsList.push({
+            key: 'fu_bipolar_hcl',
+            label: isBm
+              ? 'Sertakan HCL-32 (pilihan jika belum pernah dilakukan)'
+              : 'Include HCL-32 (optional if never done before)'
+          });
+          optionsList.push({
+            key: 'fu_bipolar_adhd',
+            label: isBm
+              ? 'Sertakan ASRS-v1.1 (apabila bipolar stabil, jika disyaki komorbid ADHD)'
+              : 'Include ASRS-v1.1 (when bipolar is stable, if comorbid ADHD suspected)'
+          });
+        }
+
+        if (conds.includes('adhd')) {
+          optionsList.push({
+            key: 'fu_adhd_wfirs',
+            label: isBm
+              ? 'Sertakan WFIRS-S (setiap 6–12 bulan untuk gangguan fungsi)'
+              : 'Include WFIRS-S (every 6–12 months for functional impairment)'
+          });
+        }
+
+        if (conds.includes('depression') || conds.includes('anxiety')) {
+          optionsList.push({
+            key: 'fu_dep_anx_gds',
+            label: isBm
+              ? 'Sertakan GDS-15 (jika pesakit warga emas / usia lanjut)'
+              : 'Include GDS-15 (if elderly / older adult)'
+          });
+        }
+
+        if (conds.includes('schizophrenia')) {
+          optionsList.push({
+            key: 'fu_schiz_phq_gad',
+            label: isBm
+              ? 'Sertakan PHQ-9 & GAD-7 (pilihan bagi susulan skizofrenia)'
+              : 'Include PHQ-9 & GAD-7 (optional for schizophrenia follow-up)'
+          });
+          optionsList.push({
+            key: 'fu_schiz_whodas',
+            label: isBm
+              ? 'Sertakan WHODAS 2.0 (pilihan, sekali setiap 6 bulan atau 1 tahun)'
+              : 'Include WHODAS 2.0 (optional, once every 6 months or 1 year)'
+          });
+        }
+
+        if (optionsList.length > 0 || conds.includes('adhd')) {
+          const optBox = document.createElement('div');
+          optBox.className = 'pt-2 border-t border-teal-200/80 space-y-2';
+
+          if (conds.includes('adhd')) {
+            const adhdRow = document.createElement('div');
+            adhdRow.className = 'flex flex-wrap items-center gap-2';
+            const adhdLbl = document.createElement('span');
+            adhdLbl.className = 'font-bold text-teal-900';
+            adhdLbl.textContent = isBm ? 'Skala Saringan ADHD:' : 'ADHD Screener:';
+            adhdRow.appendChild(adhdLbl);
+
+            const grp = document.createElement('div');
+            grp.className = 'inline-flex rounded-lg bg-white p-0.5 border border-teal-200 shadow-sm';
+
+            const b5 = document.createElement('button');
+            b5.type = 'button';
+            b5.textContent = 'ASRS-5 (6-item)';
+            b5.className = pathwayOptions.fu_adhd_screener === 'asrs5'
+              ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-teal-700 text-white transition'
+              : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            b5.addEventListener('click', () => {
+              pathwayOptions.fu_adhd_screener = 'asrs5';
+              activeTabScale = 'asrs5';
+              renderAll();
+            });
+
+            const b11 = document.createElement('button');
+            b11.type = 'button';
+            b11.textContent = 'ASRS-v1.1 (18-item BM/EN)';
+            b11.className = pathwayOptions.fu_adhd_screener === 'asrs11'
+              ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-teal-700 text-white transition'
+              : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            b11.addEventListener('click', () => {
+              pathwayOptions.fu_adhd_screener = 'asrs11';
+              activeTabScale = 'asrs11';
+              renderAll();
+            });
+
+            grp.appendChild(b5);
+            grp.appendChild(b11);
+            adhdRow.appendChild(grp);
+            optBox.appendChild(adhdRow);
+          }
+
+          optionsList.forEach(opt => {
+            const lbl = document.createElement('label');
+            lbl.className = 'flex items-center gap-2 cursor-pointer text-teal-950 font-medium';
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = Boolean(pathwayOptions[opt.key]);
+            cb.className = 'w-4 h-4 rounded border-slate-300';
+            cb.addEventListener('change', () => {
+              pathwayOptions[opt.key] = cb.checked;
+              const activeScales = getActiveScalesForCurrentSelection();
+              if (!activeScales.includes(activeTabScale)) {
+                activeTabScale = activeScales[0] || 'phq9';
+              }
+              renderAll();
+            });
+            const sp = document.createElement('span');
+            sp.textContent = opt.label;
+            lbl.appendChild(cb);
+            lbl.appendChild(sp);
+            optBox.appendChild(lbl);
+          });
+
+          banner.appendChild(optBox);
+        }
+      }
+
+      function renderTabsBar() {
+        const tabsBar = document.getElementById('scaleTabsBar');
+        tabsBar.innerHTML = '';
+        const activeScales = getActiveScalesForCurrentSelection();
+        if (!activeScales.includes(activeTabScale)) {
+          activeTabScale = activeScales[0] || 'phq9';
+        }
+
+        let completedCount = 0;
+        activeScales.forEach(scaleId => {
+          const sc = calculateScaleScore(scaleId);
+          if (sc.completed) completedCount++;
+
+          const isSelected = (viewMode === 'single' && activeTabScale === scaleId);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isSelected
+            ? 'inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white shadow-sm transition'
+            : 'inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition';
+
+          const codeSpan = document.createElement('span');
+          codeSpan.textContent = SCALES[scaleId].code;
+
+          const badge = document.createElement('span');
+          badge.className = sc.completed
+            ? (isSelected ? 'px-1.5 py-0.5 rounded text-[10px] bg-white text-teal-800 font-extrabold' : 'px-1.5 py-0.5 rounded text-[10px] bg-teal-100 text-teal-800 font-bold')
+            : (isSelected ? 'px-1.5 py-0.5 rounded text-[10px] bg-teal-600 text-teal-100' : 'px-1.5 py-0.5 rounded text-[10px] bg-slate-200 text-slate-600');
+          badge.textContent = sc.completed ? '✓' : sc.progress;
+
+          btn.appendChild(codeSpan);
+          btn.appendChild(badge);
+          btn.addEventListener('click', () => {
+            viewMode = 'single';
+            activeTabScale = scaleId;
+            renderAll();
+          });
+          tabsBar.appendChild(btn);
+        });
+
+        const isBm = globalLang === 'bm';
+        document.getElementById('completionPill').textContent = completedCount + ' / ' + activeScales.length + (isBm ? ' Selesai' : ' Completed');
+      }
+
+      function renderQuestionnaires() {
+        const container = document.getElementById('questionnairesContainer');
+        container.innerHTML = '';
+        const activeScales = getActiveScalesForCurrentSelection();
+        const scalesToRender = viewMode === 'all' ? activeScales : [activeTabScale];
+
+        scalesToRender.forEach((scaleId) => {
+          const scale = SCALES[scaleId];
+          const effLang = getEffectiveLang(scaleId);
+          const isBm = effLang === 'bm';
+          const scoreObj = calculateScaleScore(scaleId);
+
+          const section = document.createElement('section');
+          section.className = 'bg-white rounded-xl border border-slate-200 card-shadow overflow-hidden print-break-inside';
+
+          // Card Header
+          const header = document.createElement('div');
+          header.className = 'bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2';
+
+          const leftHead = document.createElement('div');
+          leftHead.className = 'flex items-center gap-2.5';
+
+          const badgeCode = document.createElement('span');
+          badgeCode.className = 'px-2.5 py-1 rounded-md bg-teal-700 text-white text-xs font-extrabold tracking-wide';
+          badgeCode.textContent = scale.code;
+
+          const titleWrap = document.createElement('div');
+          const h3 = document.createElement('h3');
+          h3.className = 'text-sm sm:text-base font-bold text-slate-900';
+          h3.textContent = isBm ? scale.titleBm : scale.titleEn;
+          titleWrap.appendChild(h3);
+
+          leftHead.appendChild(badgeCode);
+          leftHead.appendChild(titleWrap);
+
+          const rightHead = document.createElement('div');
+          rightHead.className = 'flex items-center gap-2 no-print';
+
+          // Per-scale language switcher if Malay translation is available
+          if (scale.hasMalay) {
+            const langPill = document.createElement('div');
+            langPill.className = 'inline-flex rounded-md bg-white p-0.5 border border-slate-300 text-[11px]';
+
+            const bEn = document.createElement('button');
+            bEn.type = 'button';
+            bEn.textContent = 'EN';
+            bEn.className = effLang === 'en' ? 'px-2 py-0.5 rounded bg-slate-800 text-white font-bold' : 'px-2 py-0.5 text-slate-600 font-semibold';
+            bEn.addEventListener('click', () => {
+              scaleLangOverride[scaleId] = 'en';
+              renderAll();
+            });
+
+            const bBm = document.createElement('button');
+            bBm.type = 'button';
+            bBm.textContent = 'BM';
+            bBm.className = effLang === 'bm' ? 'px-2 py-0.5 rounded bg-slate-800 text-white font-bold' : 'px-2 py-0.5 text-slate-600 font-semibold';
+            bBm.addEventListener('click', () => {
+              scaleLangOverride[scaleId] = 'bm';
+              renderAll();
+            });
+
+            langPill.appendChild(bEn);
+            langPill.appendChild(bBm);
+            rightHead.appendChild(langPill);
+          }
+
+          const scorePill = document.createElement('span');
+          scorePill.className = 'text-xs font-extrabold px-2.5 py-1 rounded-md ' + scoreObj.badgeClass;
+          scorePill.textContent = scoreObj.scoreText;
+          rightHead.appendChild(scorePill);
+
+          header.appendChild(leftHead);
+          header.appendChild(rightHead);
+          section.appendChild(header);
+
+          // Card Body
+          const body = document.createElement('div');
+          body.className = 'p-5 space-y-4';
+
+          const instr = document.createElement('p');
+          instr.className = 'text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg p-3 leading-relaxed';
+          instr.textContent = isBm ? scale.instructionBm : scale.instructionEn;
+          body.appendChild(instr);
+
+          if (scaleId === 'phq9') renderLikertScale(body, 'phq9', isBm, true);
+          else if (scaleId === 'gad7') renderLikertScale(body, 'gad7', isBm, true);
+          else if (scaleId === 'pgic') renderPgic(body, isBm);
+          else if (scaleId === 'asrs11') renderAsrs11(body, isBm);
+          else if (scaleId === 'asrs5') renderLikertScale(body, 'asrs5', isBm, false);
+          else if (scaleId === 'pmq9') renderLikertScale(body, 'pmq9', isBm, false);
+          else if (scaleId === 'hcl32') renderHcl32(body);
+          else if (scaleId === 'mdq') renderMdq(body, isBm);
+          else if (scaleId === 'sbqr') renderSbqr(body);
+          else if (scaleId === 'whodas12') renderWhodas(body, isBm);
+          else if (scaleId === 'wfirs') renderWfirs(body);
+          else if (scaleId === 'gds15') renderGds15(body, isBm);
+
+          section.appendChild(body);
+
+          // Next Questionnaire Navigation Footer (in single-tab mode)
+          if (viewMode === 'single' && activeScales.length > 1) {
+            const currentIndex = activeScales.indexOf(scaleId);
+            const navFooter = document.createElement('div');
+            navFooter.className = 'bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between no-print';
+
+            const prevBtn = document.createElement('button');
+            prevBtn.type = 'button';
+            prevBtn.disabled = currentIndex <= 0;
+            prevBtn.className = currentIndex <= 0
+              ? 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 border border-slate-200 cursor-not-allowed'
+              : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition';
+            prevBtn.textContent = isBm ? '← Sebelumnya' : '← Previous';
+            prevBtn.addEventListener('click', () => {
+              if (currentIndex > 0) {
+                activeTabScale = activeScales[currentIndex - 1];
+                renderAll();
+              }
+            });
+
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.disabled = currentIndex >= activeScales.length - 1;
+            nextBtn.className = currentIndex >= activeScales.length - 1
+              ? 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 border border-slate-200 cursor-not-allowed'
+              : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 transition';
+            nextBtn.textContent = currentIndex < activeScales.length - 1
+              ? (isBm ? 'Seterusnya (' + SCALES[activeScales[currentIndex + 1]].code + ') →' : 'Next (' + SCALES[activeScales[currentIndex + 1]].code + ') →')
+              : (isBm ? 'Selesai' : 'End of Scales');
+            nextBtn.addEventListener('click', () => {
+              if (currentIndex < activeScales.length - 1) {
+                activeTabScale = activeScales[currentIndex + 1];
+                renderAll();
+              }
+            });
+
+            navFooter.appendChild(prevBtn);
+            navFooter.appendChild(nextBtn);
+            section.appendChild(navFooter);
+          }
+
+          container.appendChild(section);
+        });
+      }
+
+      // Likert Scale Renderer (PHQ-9, GAD-7, ASRS-5, PMQ-9)
+      function renderLikertScale(container, scaleId, isBm, hasDifficulty) {
+        const scale = SCALES[scaleId];
+        const items = isBm ? scale.itemsBm : scale.itemsEn;
+        const opts = isBm ? scale.optionsBm : scale.optionsEn;
+        const ansArr = responses[scaleId].items;
+
+        const list = document.createElement('div');
+        list.className = 'space-y-3';
+
+        items.forEach((qText, idx) => {
+          const isSafetyItem = (scaleId === 'phq9' && idx === 8);
+          const itemBox = document.createElement('div');
+          itemBox.className = isSafetyItem
+            ? 'p-3.5 rounded-xl border border-rose-200 bg-rose-50/30 space-y-2.5'
+            : 'p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white space-y-2.5';
+
+          const qHeader = document.createElement('div');
+          qHeader.className = 'text-xs sm:text-sm font-semibold text-slate-900 leading-snug';
+          qHeader.textContent = (idx + 1) + '. ' + qText;
+          itemBox.appendChild(qHeader);
+
+          const optGrid = document.createElement('div');
+          optGrid.className = opts.length === 5
+            ? 'grid grid-cols-2 sm:grid-cols-5 gap-2'
+            : 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+
+          opts.forEach((optLabel, val) => {
+            const selected = ansArr[idx] === val;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = selected
+              ? 'min-h-[38px] px-2.5 py-1.5 rounded-lg border-2 border-teal-600 bg-teal-50 text-teal-950 text-xs font-bold text-left transition'
+              : 'min-h-[38px] px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium text-left transition';
+            btn.textContent = optLabel;
+            btn.addEventListener('click', () => {
+              ansArr[idx] = val;
+              renderAll();
+            });
+            optGrid.appendChild(btn);
+          });
+
+          itemBox.appendChild(optGrid);
+          list.appendChild(itemBox);
+        });
+
+        container.appendChild(list);
+
+        if (hasDifficulty) {
+          const diffBox = document.createElement('div');
+          diffBox.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50/80 space-y-2.5 mt-4';
+
+          const diffTitle = document.createElement('div');
+          diffTitle.className = 'text-xs font-bold text-slate-800';
+          diffTitle.textContent = isBm ? scale.diffQuestionBm : scale.diffQuestionEn;
+          diffBox.appendChild(diffTitle);
+
+          const diffOpts = isBm ? scale.diffOptionsBm : scale.diffOptionsEn;
+          const dGrid = document.createElement('div');
+          dGrid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+
+          diffOpts.forEach((dLabel, dIdx) => {
+            const isSel = responses[scaleId].difficulty === dIdx;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = isSel
+              ? 'min-h-[38px] px-2.5 py-1.5 rounded-lg border-2 border-teal-600 bg-teal-50 text-teal-950 text-xs font-bold text-center transition'
+              : 'min-h-[38px] px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium text-center transition';
+            b.textContent = dLabel;
+            b.addEventListener('click', () => {
+              responses[scaleId].difficulty = dIdx;
+              renderAll();
+            });
+            dGrid.appendChild(b);
+          });
+
+          diffBox.appendChild(dGrid);
+          container.appendChild(diffBox);
+        }
+      }
+
+      // PGIC Renderer
+      function renderPgic(container, isBm) {
+        const grid = document.createElement('div');
+        grid.className = 'space-y-2';
+
+        SCALES.pgic.levels.forEach(lvl => {
+          const selected = responses.pgic.score === lvl.val;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = selected
+            ? 'w-full p-3 rounded-xl border-2 border-teal-600 bg-teal-50/80 text-left flex items-start gap-3 transition'
+            : 'w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 bg-white text-left flex items-start gap-3 transition';
+
+          const numBadge = document.createElement('span');
+          numBadge.className = selected
+            ? 'w-7 h-7 rounded-full bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5'
+            : 'w-7 h-7 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5';
+          numBadge.textContent = String(lvl.val);
+
+          const textWrap = document.createElement('div');
+          const lbl = document.createElement('div');
+          lbl.className = 'text-xs sm:text-sm font-bold text-slate-900';
+          lbl.textContent = isBm ? lvl.labelBm : lvl.labelEn;
+
+          const desc = document.createElement('div');
+          desc.className = 'text-xs text-slate-600 mt-0.5';
+          desc.textContent = isBm ? lvl.descBm : lvl.descEn;
+
+          textWrap.appendChild(lbl);
+          textWrap.appendChild(desc);
+
+          btn.appendChild(numBadge);
+          btn.appendChild(textWrap);
+
+          btn.addEventListener('click', () => {
+            responses.pgic.score = lvl.val;
+            renderAll();
+          });
+          grid.appendChild(btn);
+        });
+
+        container.appendChild(grid);
+      }
+
+      // ASRS-v1.1 (18-item) Renderer
+      function renderAsrs11(container, isBm) {
+        const scale = SCALES.asrs11;
+        const items = isBm ? scale.itemsBm : scale.itemsEn;
+        const opts = isBm ? scale.optionsBm : scale.optionsEn;
+
+        items.forEach((qText, idx) => {
+          if (idx === 0 || idx === 6) {
+            const partHdr = document.createElement('div');
+            partHdr.className = 'px-3 py-2 rounded-lg bg-slate-100 border border-slate-200 text-xs font-extrabold uppercase tracking-wider text-slate-700 mt-2';
+            partHdr.textContent = idx === 0
+              ? (isBm ? 'Bahagian A (Soalan 1–6: Saringan Utama)' : 'Part A (Questions 1–6: Primary Screener)')
+              : (isBm ? 'Bahagian B (Soalan 7–18: Gejala Tambahan)' : 'Part B (Questions 7–18: Additional Cues)');
+            container.appendChild(partHdr);
+          }
+
+          const itemBox = document.createElement('div');
+          itemBox.className = 'p-3.5 rounded-xl border border-slate-200 bg-white space-y-2.5';
+
+          const qHeader = document.createElement('div');
+          qHeader.className = 'text-xs sm:text-sm font-semibold text-slate-900 leading-snug';
+          qHeader.textContent = (idx + 1) + '. ' + qText;
+          itemBox.appendChild(qHeader);
+
+          const optGrid = document.createElement('div');
+          optGrid.className = 'grid grid-cols-2 sm:grid-cols-5 gap-2';
+
+          opts.forEach((optLabel, val) => {
+            const isShaded = val >= scale.shadedMinIndex[idx];
+            const selected = responses.asrs11.items[idx] === val;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+
+            if (selected) {
+              btn.className = 'min-h-[38px] px-2 py-1.5 rounded-lg border-2 border-teal-600 bg-teal-600 text-white text-xs font-bold text-center transition';
+            } else if (isShaded) {
+              btn.className = 'min-h-[38px] px-2 py-1.5 rounded-lg border border-amber-300 bg-amber-50/70 hover:bg-amber-100/70 text-slate-800 text-xs font-medium text-center transition';
+            } else {
+              btn.className = 'min-h-[38px] px-2 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium text-center transition';
+            }
+            btn.textContent = optLabel;
+            btn.addEventListener('click', () => {
+              responses.asrs11.items[idx] = val;
+              renderAll();
+            });
+            optGrid.appendChild(btn);
+          });
+
+          itemBox.appendChild(optGrid);
+          container.appendChild(itemBox);
+        });
+      }
+
+      // HCL-32 Renderer
+      function renderHcl32(container) {
+        const list = document.createElement('div');
+        list.className = 'divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden';
+
+        SCALES.hcl32.itemsEn.forEach((qText, idx) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'text-xs sm:text-sm text-slate-800 font-medium';
+          lbl.textContent = (idx + 1) + '. ' + qText;
+
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'inline-flex gap-1.5 shrink-0';
+
+          ['yes', 'no'].forEach(choice => {
+            const sel = responses.hcl32.items[idx] === choice;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = choice === 'yes' ? 'Yes' : 'No';
+            b.className = sel
+              ? 'min-w-[56px] min-h-[34px] px-3 py-1 rounded-lg border-2 border-teal-600 bg-teal-600 text-white text-xs font-bold transition'
+              : 'min-w-[56px] min-h-[34px] px-3 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition';
+            b.addEventListener('click', () => {
+              responses.hcl32.items[idx] = choice;
+              renderAll();
+            });
+            btnGroup.appendChild(b);
+          });
+
+          row.appendChild(lbl);
+          row.appendChild(btnGroup);
+          list.appendChild(row);
+        });
+
+        container.appendChild(list);
+      }
+
+      // MDQ Renderer (Self & Informant, EN & BM)
+      function renderMdq(container, isBm) {
+        const mdq = SCALES.mdq;
+        const isInf = (responses.mdq.mode === 'informant' && !isBm);
+
+        const stem = document.createElement('div');
+        stem.className = 'text-xs sm:text-sm font-bold text-slate-900 bg-teal-50/60 border border-teal-200 rounded-lg p-3';
+        stem.textContent = isBm ? mdq.q1StemBm : (isInf ? mdq.q1StemInfEn : mdq.q1StemEn);
+        container.appendChild(stem);
+
+        const q1Items = isBm ? mdq.q1ItemsBm : (isInf ? mdq.q1ItemsInfEn : mdq.q1ItemsEn);
+        const list = document.createElement('div');
+        list.className = 'divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden';
+
+        q1Items.forEach((qText, idx) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'text-xs sm:text-sm text-slate-800 font-medium';
+          lbl.textContent = qText;
+
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'inline-flex gap-1.5 shrink-0';
+
+          ['yes', 'no'].forEach(choice => {
+            const sel = responses.mdq.q1[idx] === choice;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = choice === 'yes' ? (isBm ? 'YA' : 'YES') : (isBm ? 'TIDAK' : 'NO');
+            b.className = sel
+              ? 'min-w-[64px] min-h-[34px] px-3 py-1 rounded-lg border-2 border-teal-600 bg-teal-600 text-white text-xs font-bold transition'
+              : 'min-w-[64px] min-h-[34px] px-3 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition';
+            b.addEventListener('click', () => {
+              responses.mdq.q1[idx] = choice;
+              renderAll();
+            });
+            btnGroup.appendChild(b);
+          });
+
+          row.appendChild(lbl);
+          row.appendChild(btnGroup);
+          list.appendChild(row);
+        });
+        container.appendChild(list);
+
+        // Q2 Co-occurrence
+        const q2Box = document.createElement('div');
+        q2Box.className = 'p-3.5 rounded-xl border border-slate-200 bg-white space-y-2.5';
+        const q2Title = document.createElement('div');
+        q2Title.className = 'text-xs sm:text-sm font-semibold text-slate-900';
+        q2Title.textContent = isBm ? mdq.q2Bm : mdq.q2En;
+        q2Box.appendChild(q2Title);
+
+        const q2Btns = document.createElement('div');
+        q2Btns.className = 'flex gap-2';
+        ['yes', 'no'].forEach(choice => {
+          const sel = responses.mdq.q2 === choice;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = choice === 'yes' ? (isBm ? 'YA' : 'YES') : (isBm ? 'TIDAK' : 'NO');
+          b.className = sel
+            ? 'min-w-[76px] min-h-[38px] px-4 py-1.5 rounded-lg border-2 border-teal-600 bg-teal-600 text-white text-xs font-bold transition'
+            : 'min-w-[76px] min-h-[38px] px-4 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition';
+          b.addEventListener('click', () => {
+            responses.mdq.q2 = choice;
+            renderAll();
+          });
+          q2Btns.appendChild(b);
+        });
+        q2Box.appendChild(q2Btns);
+        container.appendChild(q2Box);
+
+        // Q3 Functional Problem Severity
+        const q3Box = document.createElement('div');
+        q3Box.className = 'p-3.5 rounded-xl border border-slate-200 bg-white space-y-2.5';
+        const q3Title = document.createElement('div');
+        q3Title.className = 'text-xs sm:text-sm font-semibold text-slate-900';
+        q3Title.textContent = isBm ? mdq.q3Bm : mdq.q3En;
+        q3Box.appendChild(q3Title);
+
+        const q3Opts = isBm ? mdq.q3OptionsBm : mdq.q3OptionsEn;
+        const q3Grid = document.createElement('div');
+        q3Grid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+        q3Opts.forEach((optText, oIdx) => {
+          const sel = responses.mdq.q3 === oIdx;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = optText;
+          b.className = sel
+            ? 'min-h-[38px] px-2.5 py-1.5 rounded-lg border-2 border-teal-600 bg-teal-50 text-teal-950 text-xs font-bold text-center transition'
+            : 'min-h-[38px] px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium text-center transition';
+          b.addEventListener('click', () => {
+            responses.mdq.q3 = oIdx;
+            renderAll();
+          });
+          q3Grid.appendChild(b);
+        });
+        q3Box.appendChild(q3Grid);
+        container.appendChild(q3Box);
+
+        // Q4 & Q5 Family & Clinical History (Self-report)
+        if (!isInf) {
+          [
+            { key: 'q4', text: isBm ? mdq.q4Bm : mdq.q4En },
+            { key: 'q5', text: isBm ? mdq.q5Bm : mdq.q5En }
+          ].forEach(extra => {
+            const box = document.createElement('div');
+            box.className = 'p-3.5 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+            const lbl = document.createElement('span');
+            lbl.className = 'text-xs sm:text-sm font-medium text-slate-800';
+            lbl.textContent = extra.text;
+
+            const grp = document.createElement('div');
+            grp.className = 'inline-flex gap-1.5 shrink-0';
+            ['yes', 'no'].forEach(choice => {
+              const sel = responses.mdq[extra.key] === choice;
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = choice === 'yes' ? (isBm ? 'YA' : 'YES') : (isBm ? 'TIDAK' : 'NO');
+              b.className = sel
+                ? 'min-w-[64px] min-h-[34px] px-3 py-1 rounded-lg border-2 border-teal-600 bg-teal-600 text-white text-xs font-bold transition'
+                : 'min-w-[64px] min-h-[34px] px-3 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition';
+              b.addEventListener('click', () => {
+                responses.mdq[extra.key] = choice;
+                renderAll();
+              });
+              grp.appendChild(b);
+            });
+            box.appendChild(lbl);
+            box.appendChild(grp);
+            container.appendChild(box);
+          });
+        }
+      }
+
+      // SBQ-R Renderer
+      function renderSbqr(container) {
+        const keys = ['q1', 'q2', 'q3', 'q4'];
+        SCALES.sbqr.questions.forEach((qObj, idx) => {
+          const key = keys[idx];
+          const box = document.createElement('div');
+          box.className = 'p-3.5 rounded-xl border border-slate-200 bg-white space-y-2';
+
+          const title = document.createElement('div');
+          title.className = 'text-xs sm:text-sm font-bold text-slate-900';
+          title.textContent = qObj.qEn;
+          box.appendChild(title);
+
+          const optList = document.createElement('div');
+          optList.className = 'space-y-1.5';
+
+          qObj.options.forEach(opt => {
+            const current = responses.sbqr[key];
+            const isSel = current !== null && current.label === opt.label;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = isSel
+              ? 'w-full text-left px-3 py-2 rounded-lg border-2 border-teal-600 bg-teal-50 text-teal-950 text-xs font-bold transition'
+              : 'w-full text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition';
+            b.textContent = opt.label;
+            b.addEventListener('click', () => {
+              responses.sbqr[key] = opt;
+              renderAll();
+            });
+            optList.appendChild(b);
+          });
+
+          box.appendChild(optList);
+          container.appendChild(box);
+        });
+      }
+
+      // WHODAS 2.0 (12-Item + H1-H3 Days) Renderer
+      function renderWhodas(container, isBm) {
+        const scale = SCALES.whodas12;
+        const items = isBm ? scale.itemsBm : scale.itemsEn;
+        const opts = isBm ? scale.optionsBm : scale.optionsEn;
+
+        items.forEach((qText, idx) => {
+          const box = document.createElement('div');
+          box.className = 'p-3.5 rounded-xl border border-slate-200 bg-white space-y-2.5';
+
+          const title = document.createElement('div');
+          title.className = 'text-xs sm:text-sm font-semibold text-slate-900';
+          title.textContent = qText;
+          box.appendChild(title);
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-2 sm:grid-cols-5 gap-2';
+
+          opts.forEach((optLabel, val) => {
+            const sel = responses.whodas12.items[idx] === val;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = optLabel;
+            b.className = sel
+              ? 'min-h-[38px] px-2 py-1.5 rounded-lg border-2 border-teal-600 bg-teal-50 text-teal-950 text-xs font-bold text-center transition'
+              : 'min-h-[38px] px-2 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium text-center transition';
+            b.addEventListener('click', () => {
+              responses.whodas12.items[idx] = val;
+              renderAll();
+            });
+            grid.appendChild(b);
+          });
+
+          box.appendChild(grid);
+          container.appendChild(box);
+        });
+
+        // H1-H3 Impairment Days
+        const hBox = document.createElement('div');
+        hBox.className = 'p-4 rounded-xl border border-teal-200 bg-teal-50/40 space-y-3 mt-4';
+        const hItems = isBm ? scale.hItemsBm : scale.hItemsEn;
+        const hKeys = ['h1', 'h2', 'h3'];
+
+        hItems.forEach((hText, idx) => {
+          const key = hKeys[idx];
+          const row = document.createElement('div');
+          row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+
+          const lbl = document.createElement('label');
+          lbl.className = 'text-xs font-semibold text-slate-800';
+          lbl.textContent = hText;
+
+          const inp = document.createElement('input');
+          inp.type = 'number';
+          inp.min = '0';
+          inp.max = '30';
+          inp.placeholder = '0–30';
+          inp.value = responses.whodas12[key];
+          inp.className = 'w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-teal-600 focus:outline-none shrink-0';
+          inp.addEventListener('input', () => {
+            responses.whodas12[key] = inp.value;
+            if (portalRole === 'clinician') updateSummary();
+          });
+
+          row.appendChild(lbl);
+          row.appendChild(inp);
+          hBox.appendChild(row);
+        });
+
+        container.appendChild(hBox);
+      }
+
+      // WFIRS-S (7 Domains) Renderer
+      function renderWfirs(container) {
+        SCALES.wfirs.domains.forEach(dom => {
+          const details = document.createElement('details');
+          details.open = (dom.key === 'A' || dom.key === 'D');
+          details.className = 'rounded-xl border border-slate-200 bg-white overflow-hidden';
+
+          const summary = document.createElement('summary');
+          summary.className = 'px-4 py-3 bg-slate-50 border-b border-slate-200 text-xs sm:text-sm font-bold text-slate-900 flex items-center justify-between list-none';
+
+          const leftS = document.createElement('span');
+          leftS.textContent = dom.name;
+
+          const sc = calculateScaleScore('wfirs').domainSummaries[dom.key];
+          const rightS = document.createElement('span');
+          rightS.className = 'text-xs font-semibold text-teal-800';
+          rightS.textContent = portalRole === 'patient'
+            ? (sc.valid + ' / ' + dom.items.length + ' answered')
+            : ('Mean: ' + sc.mean + ' | ≥2: ' + sc.count2or3);
+
+          summary.appendChild(leftS);
+          summary.appendChild(rightS);
+          details.appendChild(summary);
+
+          const body = document.createElement('div');
+          body.className = 'p-4 space-y-3';
+
+          dom.items.forEach((qText, idx) => {
+            const itemBox = document.createElement('div');
+            itemBox.className = 'p-3 rounded-lg border border-slate-100 bg-slate-50/50 space-y-2';
+
+            const lbl = document.createElement('div');
+            lbl.className = 'text-xs font-semibold text-slate-800';
+            lbl.textContent = (idx + 1) + '. ' + qText;
+            itemBox.appendChild(lbl);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-2 sm:grid-cols-5 gap-1.5';
+
+            [0, 1, 2, 3, 'na'].forEach((val, oIdx) => {
+              const sel = responses.wfirs[dom.key][idx] === val;
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = SCALES.wfirs.options[oIdx];
+              b.className = sel
+                ? 'min-h-[34px] px-2 py-1 rounded-md border-2 border-teal-600 bg-teal-50 text-teal-950 text-[11px] font-bold text-center transition'
+                : 'min-h-[34px] px-2 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-medium text-center transition';
+              b.addEventListener('click', () => {
+                responses.wfirs[dom.key][idx] = val;
+                renderAll();
+              });
+              grid.appendChild(b);
+            });
+
+            itemBox.appendChild(grid);
+            body.appendChild(itemBox);
+          });
+
+          details.appendChild(body);
+          container.appendChild(details);
+        });
+      }
+
+      // GDS-15 Renderer
+      function renderGds15(container, isBm) {
+        const scale = SCALES.gds15;
+        const items = isBm ? scale.itemsBm : scale.itemsEn;
+        const list = document.createElement('div');
+        list.className = 'divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden';
+
+        items.forEach((qText, idx) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+
+          const qWrap = document.createElement('span');
+          qWrap.className = 'text-xs sm:text-sm text-slate-800 font-medium';
+          qWrap.textContent = (idx + 1) + '. ' + qText;
+
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'inline-flex gap-1.5 shrink-0';
+
+          const yBtn = document.createElement('button');
+          yBtn.type = 'button';
+          yBtn.textContent = isBm ? 'YA' : 'YES';
+          yBtn.className = responses.gds15.items[idx] === 'yes'
+            ? 'min-w-[64px] min-h-[34px] px-3 py-1 rounded-lg border-2 border-teal-600 bg-teal-600 text-white text-xs font-bold transition'
+            : 'min-w-[64px] min-h-[34px] px-3 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition';
+          yBtn.addEventListener('click', () => {
+            responses.gds15.items[idx] = 'yes';
+            renderAll();
+          });
+
+          const nBtn = document.createElement('button');
+          nBtn.type = 'button';
+          nBtn.textContent = isBm ? 'TIDAK' : 'NO';
+          nBtn.className = responses.gds15.items[idx] === 'no'
+            ? 'min-w-[64px] min-h-[34px] px-3 py-1 rounded-lg border-2 border-teal-600 bg-teal-600 text-white text-xs font-bold transition'
+            : 'min-w-[64px] min-h-[34px] px-3 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition';
+          nBtn.addEventListener('click', () => {
+            responses.gds15.items[idx] = 'no';
+            renderAll();
+          });
+
+          btnGroup.appendChild(yBtn);
+          btnGroup.appendChild(nBtn);
+          row.appendChild(qWrap);
+          row.appendChild(btnGroup);
+          list.appendChild(row);
+        });
+        container.appendChild(list);
+      }
+
+      // =========================================================================
+      // 9. RIGHT STICKY SUMMARY PANEL & EMR NOTE GENERATOR
+      // =========================================================================
+      function updateSummary() {
+        const isBm = globalLang === 'bm';
+        const activeScales = getActiveScalesForCurrentSelection();
+        const pathwayTitle = getCurrentPathwaySummaryTitle(isBm);
+
+        document.getElementById('summaryConditionTitle').textContent = pathwayTitle;
+
+        // Safety Alerts
+        const alertsBox = document.getElementById('clinicalSafetyAlerts');
+        alertsBox.innerHTML = '';
+        const alerts = [];
+
+        if (activeScales.includes('phq9')) {
+          const phq = calculateScaleScore('phq9');
+          if (phq.item9 > 0) {
+            alerts.push(isBm
+              ? 'AMARAN KESELAMATAN (PHQ-9 Item 9 = ' + phq.item9 + '): Pesakit melaporkan pemikiran mencederakan diri / bunuh diri. Lakukan penilaian risiko bunuh diri segera.'
+              : 'SAFETY ALERT (PHQ-9 Item 9 = ' + phq.item9 + '): Patient endorsed thoughts of self-harm or being better off dead. Perform immediate suicide risk assessment.');
+          }
+        }
+
+        if (activeScales.includes('sbqr')) {
+          const sbq = calculateScaleScore('sbqr');
+          if (sbq.highRisk) {
+            alerts.push(isBm
+              ? 'AMARAN KESELAMATAN (SBQ-R = ' + sbq.total + '/18 ≥ 7): Risiko tingkah laku bunuh diri meningkat. Penilaian keselamatan klinikal segera diperlukan.'
+              : 'SAFETY ALERT (SBQ-R = ' + sbq.total + '/18 ≥ 7): Elevated suicide behavior risk detected. Immediate clinical safety evaluation indicated.');
+          }
+        }
+
+        if (alerts.length > 0) {
+          alertsBox.classList.remove('hidden');
+          alerts.forEach(msg => {
+            const div = document.createElement('div');
+            div.className = 'rounded-lg bg-rose-50 border border-rose-300 p-3 text-xs font-semibold text-rose-900 leading-relaxed';
+            div.textContent = msg;
+            alertsBox.appendChild(div);
+          });
+        } else {
+          alertsBox.classList.add('hidden');
+        }
+
+        // Live Scores List
+        const scoresList = document.getElementById('liveScoresList');
+        scoresList.innerHTML = '';
+
+        activeScales.forEach(id => {
+          const sc = calculateScaleScore(id);
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-lg border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2';
+
+          const left = document.createElement('div');
+          const codeEl = document.createElement('div');
+          codeEl.className = 'text-xs font-extrabold text-slate-900';
+          codeEl.textContent = SCALES[id].code + ' (' + sc.progress + ')';
+
+          const interpEl = document.createElement('div');
+          interpEl.className = 'text-[11px] text-slate-600 mt-0.5';
+          interpEl.textContent = isBm ? sc.interpBm : sc.interpEn;
+
+          left.appendChild(codeEl);
+          left.appendChild(interpEl);
+
+          const rightBadge = document.createElement('span');
+          rightBadge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-md shrink-0 ' + sc.badgeClass;
+          rightBadge.textContent = sc.scoreText;
+
+          row.appendChild(left);
+          row.appendChild(rightBadge);
+          scoresList.appendChild(row);
+        });
+
+        // Clinician Forms & Schedule Reminders
+        const formsBody = document.getElementById('clinicianFormsBody');
+        formsBody.innerHTML = '';
+        const ul = document.createElement('ul');
+        ul.className = 'list-disc pl-4 space-y-1';
+
+        if (visitType === 'new_case') {
+          const items = isBm
+            ? [
+                'Penilaian Kes Baharu: PHQ-9, GAD-7, WHODAS 2.0 (12-item), MDQ (atau MDQ-Informant), dan SBQ-R.',
+                'Semak skor Item 9 PHQ-9 dan jumlah skor SBQ-R sebelum pesakit pulang.'
+              ]
+            : [
+                'New Case Baseline Pack: PHQ-9, GAD-7, WHODAS 2.0 (12-item), MDQ (or MDQ-Informant), and SBQ-R.',
+                'Review PHQ-9 Item 9 and SBQ-R total score prior to patient discharge.'
+              ];
+          items.forEach(t => {
+            const li = document.createElement('li');
+            li.textContent = t;
+            ul.appendChild(li);
+          });
+        } else {
+          const conds = selectedFollowUpConditions.length > 0 ? selectedFollowUpConditions : ['depression'];
+          const seen = new Set();
+          conds.forEach(cId => {
+            const cObj = FOLLOWUP_CONDITIONS.find(x => x.id === cId);
+            if (!cObj) return;
+            const list = isBm ? cObj.clinicianFormsBm : cObj.clinicianFormsEn;
+            list.forEach(txt => {
+              if (!seen.has(txt)) {
+                seen.add(txt);
+                const li = document.createElement('li');
+                li.textContent = txt;
+                ul.appendChild(li);
+              }
+            });
+          });
+        }
+        formsBody.appendChild(ul);
+
+        // EMR Clinical Note Generation
+        const todayStr = new Date().toISOString().split('T')[0];
+
+        const noteLines = [
+          'DEPARTMENT OF PSYCHIATRY, HCTM / UKM — OUTPATIENT RATING SCALES',
+          '-----------------------------------------------------------------------',
+          'Visit Pathway     : ' + getCurrentPathwaySummaryTitle(false),
+          'Assessment Date   : ' + todayStr,
+          '-----------------------------------------------------------------------',
+          'RATING SCALE SCORES:'
+        ];
+
+        activeScales.forEach(id => {
+          const sc = calculateScaleScore(id);
+          noteLines.push('• ' + SCALES[id].code.padEnd(10, ' ') + ': ' + sc.scoreText + ' — ' + sc.interpEn + ' [' + sc.progress + ']');
+          if (id === 'phq9') {
+            noteLines.push('   • PHQ-9 Item 9 (Self-harm/suicidal ideation): ' + sc.item9 + '/3');
+            if (sc.difficulty !== null) {
+              noteLines.push('   • Functional difficulty: ' + SCALES.phq9.diffOptionsEn[sc.difficulty]);
+            }
+          }
+          if (id === 'gad7' && sc.difficulty !== null) {
+            noteLines.push('   • Functional difficulty: ' + SCALES.gad7.diffOptionsEn[sc.difficulty]);
+          }
+          if (id === 'asrs11') {
+            noteLines.push('   • Part A Shaded: ' + sc.partAShaded + '/6 | Part B Shaded: ' + sc.partBShaded + '/12');
+          }
+          if (id === 'whodas12' && (sc.h1 !== '' || sc.h2 !== '' || sc.h3 !== '')) {
+            noteLines.push('   • Days (past 30d): H1 Present=' + (sc.h1 || '0') + 'd | H2 Totally Unable=' + (sc.h2 || '0') + 'd | H3 Cut Back=' + (sc.h3 || '0') + 'd');
+          }
+          if (id === 'wfirs') {
+            const domParts = SCALES.wfirs.domains.map(dom => {
+              const d = sc.domainSummaries[dom.key];
+              return dom.key + ':' + d.mean + '(n≥2:' + d.count2or3 + ')';
+            });
+            noteLines.push('   • Domain Means: ' + domParts.join(' | '));
+          }
+        });
+
+        if (alerts.length > 0) {
+          noteLines.push('-----------------------------------------------------------------------');
+          noteLines.push('CLINICAL SAFETY ALERTS:');
+          alerts.forEach(a => noteLines.push('! ' + a));
+        }
+
+        document.getElementById('clinicalNoteTextarea').value = noteLines.join('\n');
+      }
+
+      // =========================================================================
+      // 10. CLIPBOARD, PREVIEW & RESET CONTROLS
+      // =========================================================================
+      function copyClinicalNote() {
+        const textarea = document.getElementById('clinicalNoteTextarea');
+        const previewContainer = document.getElementById('notePreviewContainer');
+        const wasHidden = previewContainer.classList.contains('hidden');
+
+        if (wasHidden) previewContainer.classList.remove('hidden');
+        copyTextValue(textarea, 'Clinical note copied to clipboard');
+        if (wasHidden) previewContainer.classList.add('hidden');
+      }
+
+      function copyTextValue(inputEl, message) {
+        inputEl.focus();
+        inputEl.select();
+        inputEl.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          showToast(message);
+        } catch (err) {
+          // Fallback: input remains selected
+        }
+      }
+
+      function showToast(customText) {
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+        if (toastText && customText) toastText.textContent = customText;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0');
+        }, 2600);
+      }
+
+      function toggleNotePreview() {
+        const container = document.getElementById('notePreviewContainer');
+        const btn = document.getElementById('previewNoteBtn');
+        const isHidden = container.classList.toggle('hidden');
+        btn.textContent = isHidden ? 'Preview Note' : 'Hide Note';
+      }
+
+      function resetAll() {
+        portalRole = 'clinician';
+        isPatientLockedSession = false;
+        globalLang = 'en';
+        visitType = 'new_case';
+        selectedFollowUpConditions = ['depression', 'anxiety'];
+        viewMode = 'single';
+        activeTabScale = 'phq9';
+
+        const banner = document.getElementById('clinicianReceivedBanner');
+        if (banner) banner.classList.add('hidden');
+        const ptResultBox = document.getElementById('ptSubmissionResultBox');
+        if (ptResultBox) ptResultBox.classList.add('hidden');
+
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, getBaseCleanUrl());
+        }
+
+        Object.keys(scaleLangOverride).forEach(k => delete scaleLangOverride[k]);
+
+        pathwayOptions.new_case_mdq_mode = 'self';
+        pathwayOptions.fu_bipolar_hcl = false;
+        pathwayOptions.fu_bipolar_adhd = false;
+        pathwayOptions.fu_adhd_screener = 'asrs5';
+        pathwayOptions.fu_adhd_wfirs = false;
+        pathwayOptions.fu_dep_anx_gds = false;
+        pathwayOptions.fu_schiz_phq_gad = false;
+        pathwayOptions.fu_schiz_whodas = false;
+
+        responses.phq9 = { items: Array(9).fill(null), difficulty: null };
+        responses.gad7 = { items: Array(7).fill(null), difficulty: null };
+        responses.pgic = { score: null };
+        responses.asrs11 = { items: Array(18).fill(null) };
+        responses.asrs5 = { items: Array(6).fill(null) };
+        responses.pmq9 = { items: Array(9).fill(null) };
+        responses.hcl32 = { items: Array(32).fill(null) };
+        responses.mdq = { mode: 'self', q1: Array(13).fill(null), q2: null, q3: null, q4: null, q5: null };
+        responses.sbqr = { q1: null, q2: null, q3: null, q4: null };
+        responses.whodas12 = { items: Array(12).fill(null), h1: '', h2: '', h3: '' };
+        responses.wfirs = {
+          A: Array(8).fill(null), B: Array(11).fill(null), C: Array(10).fill(null),
+          D: Array(12).fill(null), E: Array(5).fill(null), F: Array(9).fill(null), G: Array(14).fill(null)
+        };
+        responses.gds15 = { items: Array(15).fill(null) };
+
+        renderAll();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        parseUrlOnStartup();
+
+        document.getElementById('roleClinicianBtn').addEventListener('click', () => setPortalRole('clinician'));
+        document.getElementById('rolePatientBtn').addEventListener('click', () => setPortalRole('patient'));
+
+        document.getElementById('ptLangEnBtn').addEventListener('click', () => setGlobalLang('en'));
+        document.getElementById('ptLangBmBtn').addEventListener('click', () => setGlobalLang('bm'));
+        document.getElementById('ptSubmitBtn').addEventListener('click', handlePatientSubmit);
+        document.getElementById('ptCopyReturnLinkBtn').addEventListener('click', () => {
+          copyTextValue(document.getElementById('ptReturnUrlInput'), 'Clinician return link copied to clipboard');
+        });
+        document.getElementById('ptOpenClinicianReviewBtn').addEventListener('click', () => {
+          setPortalRole('clinician');
+          document.getElementById('clinicianReceivedBanner').classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('launchPatientSessionBtn').addEventListener('click', () => {
+          setPortalRole('patient');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('copyPatientLinkBtn').addEventListener('click', () => {
+          copyTextValue(document.getElementById('patientAssignUrlInput'), 'Patient assignment link copied to clipboard');
+        });
+        document.getElementById('toggleAssignQrBtn').addEventListener('click', () => {
+          const drawer = document.getElementById('assignQrDrawer');
+          const btn = document.getElementById('toggleAssignQrBtn');
+          const hidden = drawer.classList.toggle('hidden');
+          btn.textContent = hidden ? 'Show QR' : 'Hide QR';
+        });
+        document.getElementById('importReturnBtn').addEventListener('click', () => {
+          const raw = document.getElementById('importReturnInput').value.trim();
+          if (!raw) return;
+          let token = raw;
+          if (raw.includes('result=')) {
+            token = raw.split('result=')[1].split('&')[0];
+          }
+          const decoded = decodePayload(token);
+          if (decoded && applyIncomingPayload(decoded, 'result')) {
+            document.getElementById('importReturnInput').value = '';
+            renderAll();
+            showToast('Patient responses & scores loaded');
+          } else {
+            showToast('Invalid return link or code');
+          }
+        });
+
+        document.getElementById('cardLangEn').addEventListener('click', () => setGlobalLang('en'));
+        document.getElementById('cardLangBm').addEventListener('click', () => setGlobalLang('bm'));
+        document.getElementById('visitBtnNew').addEventListener('click', () => setVisitType('new_case'));
+        document.getElementById('visitBtnFu').addEventListener('click', () => setVisitType('follow_up'));
+
+        document.getElementById('viewModeSingleBtn').addEventListener('click', () => setViewMode('single'));
+        document.getElementById('viewModeAllBtn').addEventListener('click', () => setViewMode('all'));
+
+        document.getElementById('resetBtn').addEventListener('click', resetAll);
+        document.getElementById('copyBtn').addEventListener('click', copyClinicalNote);
+        document.getElementById('previewNoteBtn').addEventListener('click', toggleNotePreview);
+        document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+        document.getElementById('clinicianFormsToggleBtn').addEventListener('click', () => {
+          const body = document.getElementById('clinicianFormsBody');
+          const chev = document.getElementById('clinicianFormsChevron');
+          const hidden = body.classList.toggle('hidden');
+          chev.innerHTML = hidden ? 'Show +' : 'Hide &minus;';
+        });
+
+        document.getElementById('cutoffsToggleBtn').addEventListener('click', () => {
+          const body = document.getElementById('cutoffsBody');
+          const chev = document.getElementById('cutoffsChevron');
+          const hidden = body.classList.toggle('hidden');
+          chev.innerHTML = hidden ? 'Show +' : 'Hide &minus;';
+        });
+
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
