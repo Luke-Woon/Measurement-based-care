@@ -175,7 +175,7 @@
               <span id="ptDoneBannerTitle">Responses Ready for Clinician Review</span>
             </div>
             <p class="text-xs text-teal-950 leading-relaxed" id="ptDoneBannerDesc">
-              Show this QR code to your doctor, or copy and send the Return Link / Response Code back to the clinic via WhatsApp, email, or clinic tablet.
+              Show this QR code to your doctor, or copy and send the Return Link back to the clinic via email or clinic tablet.
             </p>
           </div>
 
@@ -201,8 +201,11 @@
               </div>
 
               <div class="flex flex-wrap gap-2">
-                <a id="ptWhatsAppShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                  <span>Send via WhatsApp</span>
+                <a id="ptEmailShareBtn" href="#" class="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span id="ptEmailShareLabel">Send via Email</span>
                 </a>
                 <button type="button" id="ptOpenClinicianReviewBtn" class="min-h-[40px] px-4 py-2 rounded-lg border border-teal-600 text-teal-800 hover:bg-teal-50 text-xs font-bold transition">
                   Hand Device to Doctor (Open Clinician View)
@@ -326,6 +329,7 @@
               </div>
 
               <div class="flex flex-col sm:flex-row gap-2">
+                <input type="email" id="clinicianEmailInput" placeholder="Doctor / Clinic Email (optional, e.g. clinic@ukm.edu.my)" class="sm:w-64 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700 focus:border-teal-600 focus:outline-none" />
                 <input type="text" id="patientAssignUrlInput" readonly class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-700 focus:outline-none" />
                 <button type="button" id="copyPatientLinkBtn" class="min-h-[38px] px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shrink-0">
                   Copy Patient Link
@@ -520,6 +524,7 @@
       // =========================================================================
       let portalRole = 'clinician'; // 'clinician' | 'patient'
       let isPatientLockedSession = false; // true when opened via ?assign= link
+      let clinicianEmail = '';
       let globalLang = 'en'; // 'en' | 'bm'
       let visitType = 'new_case'; // 'new_case' | 'follow_up'
       let selectedFollowUpConditions = ['depression', 'anxiety'];
@@ -1670,7 +1675,8 @@
           l: globalLang,
           vt: visitType,
           fc: selectedFollowUpConditions,
-          opt: pathwayOptions
+          opt: pathwayOptions,
+          em: clinicianEmail.trim()
         };
         const token = encodePayload(payload);
         return getBaseCleanUrl() + '?assign=' + token;
@@ -1698,6 +1704,11 @@
       function applyIncomingPayload(payload, modeType) {
         if (!payload || typeof payload !== 'object') return false;
         if (payload.l === 'en' || payload.l === 'bm') globalLang = payload.l;
+        if (typeof payload.em === 'string') {
+          clinicianEmail = payload.em.trim();
+          const emailInput = document.getElementById('clinicianEmailInput');
+          if (emailInput) emailInput.value = clinicianEmail;
+        }
         if (payload.vt === 'new_case' || payload.vt === 'follow_up') visitType = payload.vt;
         if (Array.isArray(payload.fc) && payload.fc.length > 0) {
           selectedFollowUpConditions = payload.fc.slice();
@@ -2022,13 +2033,14 @@
           ? 'Jawapan Sedia untuk Semakan Doktor'
           : 'Responses Ready for Clinician Review';
         document.getElementById('ptDoneBannerDesc').textContent = isBm
-          ? 'Tunjukkan kod QR ini kepada doktor anda, atau salin dan hantar Pautan Balasan kembali ke klinik melalui WhatsApp atau e-mel.'
-          : 'Show this QR code to your doctor, or copy and send the Return Link back to the clinic via WhatsApp or email.';
+          ? 'Tunjukkan kod QR ini kepada doktor anda, atau salin dan hantar Pautan Balasan kembali ke klinik melalui e-mel atau tablet klinik.'
+          : 'Show this QR code to your doctor, or copy and send the Return Link back to the clinic via email or clinic tablet.';
         document.getElementById('ptQrCaption').textContent = isBm ? 'Imbasan QR Doktor' : 'Clinician Scan QR';
         document.getElementById('ptReturnLinkLabel').textContent = isBm
           ? 'Pautan Balasan Doktor (Mengandungi Skor & Jawapan)'
           : 'Clinician Return Link (Contains Scores & Answers)';
         document.getElementById('ptCopyReturnLinkBtn').textContent = isBm ? 'Salin Pautan' : 'Copy Link';
+        document.getElementById('ptEmailShareLabel').textContent = isBm ? 'Hantar melalui E-mel' : 'Send via Email';
         document.getElementById('ptOpenClinicianReviewBtn').textContent = isBm
           ? 'Serahkan Peranti kepada Doktor (Buka Paparan Doktor)'
           : 'Hand Device to Doctor (Open Clinician View)';
@@ -2036,10 +2048,14 @@
         document.getElementById('ptReturnUrlInput').value = returnUrl;
         document.getElementById('ptReturnQrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(returnUrl);
 
-        const waMsg = (isBm
-          ? 'Salam Doktor, saya telah melengkapkan soal selidik psikiatri HCTM/UKM. Sila buka pautan ini untuk melihat keputusan & skor: '
-          : 'Hello Doctor, I have completed my HCTM/UKM psychiatric questionnaires. Please open this link to view the scores & interpretation: ') + returnUrl;
-        document.getElementById('ptWhatsAppShareBtn').href = 'https://wa.me/?text=' + encodeURIComponent(waMsg);
+        const emailSubject = isBm
+          ? 'Keputusan Soal Selidik Psikiatri HCTM / UKM'
+          : 'HCTM / UKM Psychiatric Outpatient Questionnaire Results';
+        const emailBody = (isBm
+          ? 'Salam Doktor,\n\nSaya telah melengkapkan soal selidik psikiatri HCTM/UKM. Sila buka pautan di bawah untuk melihat keputusan dan pemarkahan klinikal:\n\n'
+          : 'Hello Doctor,\n\nI have completed my HCTM/UKM psychiatric outpatient questionnaires. Please open the link below to view the responses and clinical scores:\n\n') + returnUrl;
+        const mailtoTarget = clinicianEmail ? encodeURIComponent(clinicianEmail) : '';
+        document.getElementById('ptEmailShareBtn').href = 'mailto:' + mailtoTarget + '?subject=' + encodeURIComponent(emailSubject) + '&body=' + encodeURIComponent(emailBody);
 
         resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
@@ -3304,6 +3320,9 @@
       function resetAll() {
         portalRole = 'clinician';
         isPatientLockedSession = false;
+        clinicianEmail = '';
+        const emailInput = document.getElementById('clinicianEmailInput');
+        if (emailInput) emailInput.value = '';
         globalLang = 'en';
         visitType = 'new_case';
         selectedFollowUpConditions = ['depression', 'anxiety'];
@@ -3370,6 +3389,10 @@
         document.getElementById('launchPatientSessionBtn').addEventListener('click', () => {
           setPortalRole('patient');
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('clinicianEmailInput').addEventListener('input', (e) => {
+          clinicianEmail = e.target.value;
+          updateClinicianAssignLinks();
         });
         document.getElementById('copyPatientLinkBtn').addEventListener('click', () => {
           copyTextValue(document.getElementById('patientAssignUrlInput'), 'Patient assignment link copied to clipboard');
